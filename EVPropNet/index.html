@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVPropNet: Detecting Drones By Finding Propellers For Mid-Air Landing And Following | Perception &amp; Robotics Group, UMD</title>
+<meta name="description" content="We work on active and bio-inspired perception and we test our theories by developing implementations in robotic systems, specifically autonomous drones and...">
+<meta property="og:title" content="EVPropNet: Detecting Drones By Finding Propellers For Mid-Air Landing And Following">
+<meta property="og:site_name" content="Perception &amp; Robotics Group, University of Maryland">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Light or dark mode before anything is drawn: the visitor's saved choice, else dark on phones
+  // (a touch screen smaller than 600 px) and light on computers. The switch is in the header.
+  (function () {
+    var t; try { t = localStorage.getItem("prg-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/prg-test/img/logo/prg-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the page: text shows at once in a fallback font, then switches -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/prg-test/assets/site.css?v=tpwxhz">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="brand" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-116.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-58.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-116.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-174.webp 3x" data-orig="/img/logo/prg-white.png" data-box="58x58" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark mode"><span class="theme-sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></span><span class="theme-moon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg></span></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home" style="--i:0"><a href="/prg-test/" aria-label="Home" title="Home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></span><span class="nav-home-label">Home</span></a></li>
+        <li class="" style="--i:1">
+          <a href="/prg-test/news.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span><span class="nav-label">News</span></a>
+        </li>
+        <li class="has-sub" style="--i:2">
+          <a href="/prg-test/publications/" aria-current="page"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="m7.6 7.6 2.6 2.6M16.4 7.6l-2.6 2.6M7.6 16.4l2.6-2.6M16.4 16.4l-2.6-2.6"/><rect x="10" y="10" width="4" height="4" rx="1"/></g></svg></span><span class="nav-label">Research</span></a>
+          <ul class="sub"><li><a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg></span><span>Publications</span></a></li><li><a href="/prg-test/current-research/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 4.5V8M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.2" cy="13" r="1.2" fill="currentColor"/><circle cx="14.8" cy="13" r="1.2" fill="currentColor"/></g></svg></span><span>Current Research</span></a></li><li><a href="/prg-test/software/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></svg></span><span>Software &amp; Datasets</span></a></li><li><a href="/prg-test/research-facilities/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h9M8 20.5v-4.2l4.2-6.3 5.3 2"/><circle cx="8" cy="16.3" r="1.7"/><circle cx="12.2" cy="10" r="1.7"/><path d="m17.5 12 3-2.2M17.5 12l2.2 3"/></g></svg></span><span>Research Facilities</span></a></li>
+          </ul>
+        </li>
+        <li class="" style="--i:3">
+          <a href="/prg-test/teaching.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></span><span class="nav-label">Teaching</span></a>
+        </li>
+        <li class="" style="--i:4">
+          <a href="/prg-test/media.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg></span><span class="nav-label">Media</span></a>
+        </li>
+        <li class="" style="--i:5">
+          <a href="/prg-test/seminar/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg></span><span class="nav-label"><b>PRG</b> Seminar</span></a>
+        </li>
+        <li class=" cta" style="--i:6">
+          <a href="/prg-test/open-positions/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></g></svg></span><span class="nav-label">Join Us</span></a>
+        </li>
+      </ul>
+      <div class="nav-social" style="--i:7">
+        <a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://x.com/prgumd" rel="noopener" aria-label="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="/prg-test/location/" aria-label="Find us on campus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head project-head">
+  <div class="wrap"><p class="venue-line">RSS 2021</p>
+    <h1>EVPropNet: Detecting Drones By Finding Propellers For Mid-Air Landing And Following</h1>
+    <ul class="authors"><li><a href="https://nitinjsanket.github.io/" rel="noopener" target="_blank">Nitin J. Sanket</a><sup>1</sup></li><li><a href="https://chahatdeep.github.io/" rel="noopener" target="_blank">Chahat Deep Singh</a><sup>1</sup></li><li><a href="https://analogicalnexus.github.io/" rel="noopener" target="_blank">Chethan M. Parameshwara</a><sup>1</sup></li><li><a href="https://users.umiacs.umd.edu/~fermulcm/" rel="noopener" target="_blank">Cornelia Fermüller</a><sup>1</sup></li><li><a href="http://www.bene-guido.eu/wordpress/" rel="noopener" target="_blank">Guido C.H.E de Croon</a><sup>2</sup></li><li><a href="http://www.cfar.umd.edu/~yiannis/" rel="noopener" target="_blank">Yiannis Aloimonos</a><sup>1</sup></li><li><a href="https://mavlab.tudelft.nl/" rel="noopener" target="_blank">Micro Air Vehicle Laboratory</a></li>
+    </ul><p class="affil">Perception and Robotics Group, University of Maryland, College Park, Delft University of Technology</p>
+    <p class="entry-links"><a class="chip" href="https://github.com/prgumd/EVPropNet" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+    </p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="project">
+<p>New!!! <br/></p>
+<div class="embed"><a class="yt" href="https://www.youtube.com/watch?v=WpRB_3dyXTs" data-yt="https://www.youtube.com/embed/WpRB_3dyXTs?autoplay=1" data-title="video" aria-label="Play video"><img src="https://i.ytimg.com/vi/WpRB_3dyXTs/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2S12.7.2 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></a></div>
+<br/>
+<h2>Abstract</h2>
+<p>
+The rapid rise of accessibility of unmanned aerial vehicles or drones pose a threat to general security and confidentiality. Most of the commercially available or custom-built drones are multi-rotors and are comprised of multiple propellers. Since these propellers rotate at a high-speed, they are generally the fastest moving parts of an image and cannot be directly "seen" by a classical camera without severe motion blur. We utilize a class of sensors that are particularly suitable for such scenarios called event cameras, which have a high temporal resolution, low-latency, and high dynamic range.<br/>
+In this paper, we model the geometry of a propeller and use it to generate simulated events which are used to train a deep neural network called <i>EVPropNet</i> to detect propellers from the data of an event camera. <i>EVPropNet</i> directly transfers to the real world without any fine-tuning or retraining. We present two applications of our network: (a) tracking and following an unmarked drone and (b) landing on a near-hover drone. We successfully evaluate and demonstrate the proposed approach in many real-world experiments with different propeller shapes and sizes. Our network can detect propellers at a rate of 85.1% even when 60% of the propeller is occluded and can run at upto 35Hz on a 2W power budget. To our knowledge, this is the first deep learning-based solution for detecting propellers (to detect drones). Finally, our applications also show an impressive success rate of 92% and 90% for the tracking and landing tasks respectively. 
+</p>
+<br/>
+<a href="/prg-test/research/EVPropNet_files/Banner.jpg"><img srcset="/prg-test/_opt/research/EVPropNet_files/Banner-480.webp 480w, /prg-test/_opt/research/EVPropNet_files/Banner-960.webp 960w, /prg-test/_opt/research/EVPropNet_files/Banner-1800.webp 1800w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/EVPropNet_files/Banner-1800.webp" data-orig="/research/EVPropNet_files/Banner.jpg"/></a><br/>
+<p> Figure: Applications presented in this work using the proposed propeller detection method for finding multi-rotors. (a) Tracking and following an unmarked quadrotor, (b) Landing/Docking on a flying quadrotor. Red and green arrows indicates the movement of the larger and smaller quadrotors respectively. Time progression is shown as quadrotor opacity. The insets show the event frames from the smaller quadrotor used for detecting the propellers of the bigger quadrotor using the proposed <i>EVPropNet</i>. Red and blue color in the event frames indicate positive and negative events respectively. Green color indicates the network prediction. <b>Click on the image to zoom in.</b></p>
+<br/>
+<h2>Paper</h2>
+<div class="flow-row">
+<div class="flow-cell"><a href="/prg-test/research/EVPropNet_files/EVPropNet.pdf"><img srcset="/prg-test/_opt/research/EVPropNet_files/paper_thumb-480.webp 480w, /prg-test/_opt/research/EVPropNet_files/paper_thumb-960.webp 960w, /prg-test/_opt/research/EVPropNet_files/paper_thumb-1800.webp 1800w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/EVPropNet_files/paper_thumb-1800.webp" data-orig="/research/EVPropNet_files/paper_thumb.png"/></a></div>
+<div class="flow-cell">Nitin J. Sanket, Chahat Deep Singh, Chethan M. Parameshwara, Cornelia Fermüller, Guido C.H.E. de Croon, Yiannis Aloimonos.
+</div>
+</div>
+<br/>
+<div class="flow-row">
+<div class="flow-cell">
+<a href="/prg-test/research/EVPropNet_files/EVPropNet.pdf">[pdf]</a>
+</div>
+<div class="flow-cell">
+<a href="http://arxiv.org/abs/" rel="noopener" target="_blank">[arXiv]</a>
+</div>
+<div class="flow-cell">
+<a href="http://github.com/prgumd/EVPropNet" rel="noopener" target="_blank">[Github]</a>
+</div>
+</div>
+<br/>
+
+  </div>
+  <p class="back"><a href="/prg-test/publications/">All publications</a></p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="foot-mark" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-80.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-40.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-80.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-120.webp 3x" data-orig="/img/logo/prg-white.png" data-box="40x40" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <div class="foot-nav">
+      <nav aria-label="Footer">
+        <ul class="foot-links"><li><a class="foot-home" href="/prg-test/" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></a></li><li><a href="/prg-test/news.html">News</a></li><li><a href="/prg-test/current-research/">Research</a></li><li><a href="/prg-test/publications/">Publications</a></li><li><a href="/prg-test/#people">People</a></li><li><a href="/prg-test/teaching.html">Teaching</a></li><li><a href="/prg-test/seminar/">Seminar</a></li><li><a href="/prg-test/open-positions/">Join Us</a></li></ul>
+      </nav>
+      <ul class="foot-icons">
+        <li><a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu" title="info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a></li><li><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li><li><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" title="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li><li><a href="https://x.com/prgumd" rel="noopener" aria-label="X" title="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li><li><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" title="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+        <li><a href="/prg-test/location/" aria-label="Find us on campus" title="Find us"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap foot-bar-in">
+      <p>© 2026 Perception and Robotics Group, <a href="https://umd.edu/" rel="noopener" target="_blank">University of Maryland</a></p>
+      <span class="foot-sep" aria-hidden="true">|</span>
+      <p class="foot-addr"><a href="/prg-test/location/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Iribe Center for Computer Science and Engineering, University of Maryland, College Park</a></p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></g></svg></a>
+<script src="/prg-test/assets/site.js?v=tpwxhz" defer></script>
+</body>
+</html>

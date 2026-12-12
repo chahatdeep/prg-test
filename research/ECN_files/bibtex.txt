@@ -1,0 +1,5 @@
+@misc{1809.08625v2,
+Author = {Chengxi Ye and Anton Mitrokhin and Cornelia Fermuller and James A. Yorke and Yiannis Aloimonos},
+Title = {Unsupervised Learning of Dense Optical Flow, Depth and Egomotion from Sparse Event Data},
+Year = {2019},
+}

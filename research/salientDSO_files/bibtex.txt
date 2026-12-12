@@ -1,0 +1,5 @@
+@misc{1803.00127,
+Author = {Huai-Jen Liang and Nitin J Sanket and Cornelia Fermuller and Yiannis Aloimonos},
+Title = {SalientDSO: Bringing Attention to Direct Sparse Odometry},
+Year = {2018},
+}

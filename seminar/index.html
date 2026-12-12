@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRG Seminar | Perception &amp; Robotics Group, UMD</title>
+<meta name="description" content="We work on active and bio-inspired perception and we test our theories by developing implementations in robotic systems, specifically autonomous drones and...">
+<meta property="og:title" content="PRG Seminar">
+<meta property="og:site_name" content="Perception &amp; Robotics Group, University of Maryland">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Light or dark mode before anything is drawn: the visitor's saved choice, else dark on phones
+  // (a touch screen smaller than 600 px) and light on computers. The switch is in the header.
+  (function () {
+    var t; try { t = localStorage.getItem("prg-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/prg-test/img/logo/prg-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the page: text shows at once in a fallback font, then switches -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/prg-test/assets/site.css?v=tpwxhz">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="brand" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-116.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-58.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-116.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-174.webp 3x" data-orig="/img/logo/prg-white.png" data-box="58x58" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark mode"><span class="theme-sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></span><span class="theme-moon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg></span></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home" style="--i:0"><a href="/prg-test/" aria-label="Home" title="Home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></span><span class="nav-home-label">Home</span></a></li>
+        <li class="" style="--i:1">
+          <a href="/prg-test/news.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span><span class="nav-label">News</span></a>
+        </li>
+        <li class="has-sub" style="--i:2">
+          <a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="m7.6 7.6 2.6 2.6M16.4 7.6l-2.6 2.6M7.6 16.4l2.6-2.6M16.4 16.4l-2.6-2.6"/><rect x="10" y="10" width="4" height="4" rx="1"/></g></svg></span><span class="nav-label">Research</span></a>
+          <ul class="sub"><li><a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg></span><span>Publications</span></a></li><li><a href="/prg-test/current-research/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 4.5V8M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.2" cy="13" r="1.2" fill="currentColor"/><circle cx="14.8" cy="13" r="1.2" fill="currentColor"/></g></svg></span><span>Current Research</span></a></li><li><a href="/prg-test/software/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></svg></span><span>Software &amp; Datasets</span></a></li><li><a href="/prg-test/research-facilities/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h9M8 20.5v-4.2l4.2-6.3 5.3 2"/><circle cx="8" cy="16.3" r="1.7"/><circle cx="12.2" cy="10" r="1.7"/><path d="m17.5 12 3-2.2M17.5 12l2.2 3"/></g></svg></span><span>Research Facilities</span></a></li>
+          </ul>
+        </li>
+        <li class="" style="--i:3">
+          <a href="/prg-test/teaching.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></span><span class="nav-label">Teaching</span></a>
+        </li>
+        <li class="" style="--i:4">
+          <a href="/prg-test/media.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg></span><span class="nav-label">Media</span></a>
+        </li>
+        <li class="" style="--i:5">
+          <a href="/prg-test/seminar/" aria-current="page"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg></span><span class="nav-label"><b>PRG</b> Seminar</span></a>
+        </li>
+        <li class=" cta" style="--i:6">
+          <a href="/prg-test/open-positions/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></g></svg></span><span class="nav-label">Join Us</span></a>
+        </li>
+      </ul>
+      <div class="nav-social" style="--i:7">
+        <a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://x.com/prgumd" rel="noopener" aria-label="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="/prg-test/location/" aria-label="Find us on campus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>PRG Seminar</h1>
+    <p class="lede">Talks on robotics and computer vision, hosted by the Perception &amp; Robotics Group.</p>
+    <p class="alumni-count"><span>25</span> talks since 2018</p>
+  </div>
+</header>
+<div class="wrap">
+  <section class="talk-section" aria-labelledby="prev-h">
+    <h2 id="prev-h">All Talks</h2>
+    <div class="pub-tools talk-tools">
+      <label class="filter"><span class="vh">Filter talks</span>
+        <input type="search" data-filter=".talk-item" data-groups=".talk-year-group" data-count="talk-count" data-noun="talks" placeholder="Filter by speaker, title or affiliation" autocomplete="off">
+      </label>
+      <p class="count" id="talk-count" aria-live="polite"></p>
+    </div>
+    <div class="talk-timeline">
+      <section class="talk-year-group" aria-labelledby="ty2025">
+        <h3 class="talk-year" id="ty2025">2025</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/tobi_delbruck-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/tobi_delbruck-88.webp 1x, /prg-test/_opt/thumb/img/seminar/tobi_delbruck-176.webp 2x, /prg-test/_opt/thumb/img/seminar/tobi_delbruck-264.webp 3x" data-orig="/img/seminar/tobi_delbruck.jpeg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Aug 26, 2025</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/fall2025talk1.html">Using neuromorphic sparsity for perception and AI inference</a></h3>
+    <p class="talk-speaker">Tobi Delbruck</p><p class="talk-aff">Professor, Inst. of Neuroinformatics, UZH-ETH Zurich</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2024">
+        <h3 class="talk-year" id="ty2024">2024</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/Ji_Zhang-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/Ji_Zhang-88.webp 1x, /prg-test/_opt/thumb/img/seminar/Ji_Zhang-176.webp 2x, /prg-test/_opt/thumb/img/seminar/Ji_Zhang-264.webp 3x" data-orig="/img/seminar/Ji_Zhang.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Mar 15, 2024</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>3:30 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/spring2024talk1.html">Autonomous Exploration, Navigation, and the Full Autonomy Systems</a></h3>
+    <p class="talk-speaker">Ji Zhang</p><p class="talk-aff">Systems Scientist, Carnegie Mellon University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2023">
+        <h3 class="talk-year" id="ty2023">2023</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/tg_hawaii-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/tg_hawaii-88.webp 1x, /prg-test/_opt/thumb/img/seminar/tg_hawaii-176.webp 2x, /prg-test/_opt/thumb/img/seminar/tg_hawaii-264.webp 3x" data-orig="/img/seminar/tg_hawaii.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 13, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>12:00 PM</span>
+    </p>
+    <h3><a href="/prg-test/fall2023talk2.html">Robust Visual Understanding in the Multimodal Era</a></h3>
+    <p class="talk-speaker">Tejas Gokhale</p><p class="talk-aff">Assistant Professor, Department of Computer Science, University of Maryland, Baltimore County</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/minoru-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/minoru-88.webp 1x, /prg-test/_opt/thumb/img/seminar/minoru-176.webp 2x, /prg-test/_opt/thumb/img/seminar/minoru-181.webp 3x" data-orig="/img/seminar/minoru.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 9, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>4:00 PM</span>
+    </p>
+    <h3><a href="/prg-test/fall2023talk1.html">Robot pain is a key component for the artificial conscious mind (empathy and new ethics)</a></h3>
+    <p class="talk-speaker">Minoru Asada</p><p class="talk-aff">Professor of Adaptive Machine Systems, Graduate School of Engineering, Osaka University, Japan</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/frendred-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/frendred-88.webp 1x, /prg-test/_opt/thumb/img/seminar/frendred-176.webp 2x, /prg-test/_opt/thumb/img/seminar/frendred-264.webp 3x" data-orig="/img/seminar/frendred.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Jul 26, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 5137</span>
+    </p>
+    <h3><a href="/prg-test/summer2023talk1/">Rethinking Audience Interaction: Exploring the Transformative Potential of Emerging Technologies in Performing Arts</a></h3>
+    <p class="talk-speaker">Friendred Peng</p><p class="talk-aff">Course Director &amp; Senior Lecturer, University of the Arts London</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/chance-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/chance-88.webp 1x, /prg-test/_opt/thumb/img/seminar/chance-176.webp 2x, /prg-test/_opt/thumb/img/seminar/chance-200.webp 3x" data-orig="/img/seminar/chance.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>May 5, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105 and online</span>
+    </p>
+    <h3><a href="/prg-test/spring2023talk4.html">Modeling Coordinate Transformations in Neural and Neuromorphic Systems</a></h3>
+    <p class="talk-speaker">Frances Chance</p><p class="talk-aff">Principal Member of the Technical Staff, Sandia National Laboratories</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/fisher-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/fisher-88.webp 1x, /prg-test/_opt/thumb/img/seminar/fisher-176.webp 2x, /prg-test/_opt/thumb/img/seminar/fisher-264.webp 3x" data-orig="/img/seminar/fisher.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Apr 10, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>2:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/spring2023talk3.html">The TrimBot gardening robot</a></h3>
+    <p class="talk-speaker">Robert B. Fisher</p><p class="talk-aff">Professor, University of Edinburgh</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/carlone-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/carlone-88.webp 1x, /prg-test/_opt/thumb/img/seminar/carlone-176.webp 2x, /prg-test/_opt/thumb/img/seminar/carlone-264.webp 3x" data-orig="/img/seminar/carlone.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Mar 10, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>2:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/spring2023talk2.html">Next-Generation Robot Perception: Hierarchical Representations, Certifiable Algorithms, and Self-Supervised Learning</a></h3>
+    <p class="talk-speaker">Luca Carlone</p><p class="talk-aff">Associate Professor, Massachusetts Institute of Technology</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/janneumann-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/janneumann-88.webp 1x, /prg-test/_opt/thumb/img/seminar/janneumann-176.webp 2x, /prg-test/_opt/thumb/img/seminar/janneumann-264.webp 3x" data-orig="/img/seminar/janneumann.jfif" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Feb 2, 2023</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>12:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/spring2023talk1">How Comcast uses AI/ML to transform its Entertainment and Customer Service Experience</a></h3>
+    <p class="talk-speaker">Jan Neumann</p><p class="talk-aff">Vice President, Machine Learning, Comcast, and, Ferhan Ture, Technical Fellow, AI, Comcast</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2022">
+        <h3 class="talk-year" id="ty2022">2022</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/cangelosi-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/cangelosi-88.webp 1x, /prg-test/_opt/thumb/img/seminar/cangelosi-176.webp 2x, /prg-test/_opt/thumb/img/seminar/cangelosi-264.webp 3x" data-orig="/img/seminar/cangelosi.jpeg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Dec 8, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>10:30 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk5">Developmental Robotics for Language Learning, Trust and Theory of Mind</a></h3>
+    <p class="talk-speaker">Angelo Cangelosi</p><p class="talk-aff">Professor, University of Manchester (UK)</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/nuovo-194.webp" srcset="/prg-test/_opt/thumb/img/seminar/nuovo-97.webp 1x, /prg-test/_opt/thumb/img/seminar/nuovo-194.webp 2x, /prg-test/_opt/thumb/img/seminar/nuovo-291.webp 3x" data-orig="/img/seminar/nuovo.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Dec 8, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:15 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk5">Number Understanding Modelling in Behavioural Embodied Robotic Systems (NUMBERS)</a></h3>
+    <p class="talk-speaker">Alessandro Di Nuovo</p><p class="talk-aff">Professor, Sheffield Hallam University (UK)</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/furlong-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/furlong-88.webp 1x, /prg-test/_opt/thumb/img/seminar/furlong-176.webp 2x, /prg-test/_opt/thumb/img/seminar/furlong-264.webp 3x" data-orig="/img/seminar/furlong.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 21, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk4">Fractional Binding in Vector Symbolic Architectures as Quasi-Probability Statements</a></h3>
+    <p class="talk-speaker">Michael Furlong</p><p class="talk-aff">Postdoctoral Research Fellow, Computational Neuroscience Research Group, University of Waterloo</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/yezhou-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/yezhou-88.webp 1x, /prg-test/_opt/thumb/img/seminar/yezhou-176.webp 2x, /prg-test/_opt/thumb/img/seminar/yezhou-264.webp 3x" data-orig="/img/seminar/yezhou.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 9, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>10:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4107</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk3">More on Semantic Data Engineering, and its applications in Automated Mobility</a></h3>
+    <p class="talk-speaker">Yezhou Yang</p><p class="talk-aff">Associate Professor, School of Computing and Augmented Intelligence, Arizona State University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/GuoyuLu-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/GuoyuLu-88.webp 1x, /prg-test/_opt/thumb/img/seminar/GuoyuLu-176.webp 2x, /prg-test/_opt/thumb/img/seminar/GuoyuLu-264.webp 3x" data-orig="/img/seminar/GuoyuLu.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Oct 14, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105 and online</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk2">3D Perception under Multi-Sensing Modalities Based on Mobile Platforms</a></h3>
+    <p class="talk-speaker">Guoyu Lu</p><p class="talk-aff">Assisant Professor, Department of Electrical and Computer Engineering, University of Georgia</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/gallego-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/gallego-88.webp 1x, /prg-test/_opt/thumb/img/seminar/gallego-176.webp 2x, /prg-test/_opt/thumb/img/seminar/gallego-264.webp 3x" data-orig="/img/seminar/gallego.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Sep 30, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2116</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2022talk1">Motion Estimation with Event Cameras: Optical Flow, Event Collapse and Motion Segmentation</a></h3>
+    <p class="talk-speaker">Guillermo Gallego</p><p class="talk-aff">Associate Professor, Technische Universität Berlin, Einstein Center Digital Future</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/wang-127.webp" srcset="/prg-test/_opt/thumb/img/seminar/wang-88.webp 1x, /prg-test/_opt/thumb/img/seminar/wang-127.webp 2x" data-orig="/img/seminar/wang.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Jun 1, 2022</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Room IRB 4105</span>
+    </p>
+    <h3><a href="/prg-test/spring2022talk1/">A Linear Comb Filter for Event Flicker Removal</a></h3>
+    <p class="talk-speaker">Ziwei Wang</p><p class="talk-aff">Ph.D. Student, Australian National University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2021">
+        <h3 class="talk-year" id="ty2021">2021</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/kovac2-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/kovac2-88.webp 1x, /prg-test/_opt/thumb/img/seminar/kovac2-176.webp 2x, /prg-test/_opt/thumb/img/seminar/kovac2-264.webp 3x" data-orig="/img/seminar/kovac2.png" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Dec 1, 2021</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span>
+    </p>
+    <h3><a href="/prg-test/fall2021talk2/">Soft Aerial Robotics for Environmental Sensing</a></h3>
+    <p class="talk-speaker">Mirko Kovac</p><p class="talk-aff">Director and Professor, Aerial Robotics Laboratory, Imperial College London</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/rekleitis-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/rekleitis-88.webp 1x, /prg-test/_opt/thumb/img/seminar/rekleitis-176.webp 2x, /prg-test/_opt/thumb/img/seminar/rekleitis-255.webp 3x" data-orig="/img/seminar/rekleitis.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 5, 2021</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>12:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2116</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2021talk1/">Underwater Robotics</a></h3>
+    <p class="talk-speaker">Ioannis Rekleitis</p><p class="talk-aff">Associate Professor, Autonomous Field Robotics Lab (AFRL), Computer Science &amp; Engineering Department, University of South Carolina</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2020">
+        <h3 class="talk-year" id="ty2020">2020</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/decroon-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/decroon-88.webp 1x, /prg-test/_opt/thumb/img/seminar/decroon-176.webp 2x, /prg-test/_opt/thumb/img/seminar/decroon-264.webp 3x" data-orig="/img/seminar/decroon.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Dec 13, 2020</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>2:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2019talk4">Autonomous Flight of Swarms of Tiny Drones</a></h3>
+    <p class="talk-speaker">Guido de Croon</p><p class="talk-aff">Associate Professor, Department of Aerospace Engineering, Delft University of Technology</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/sanjiv-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/sanjiv-88.webp 1x, /prg-test/_opt/thumb/img/seminar/sanjiv-176.webp 2x, /prg-test/_opt/thumb/img/seminar/sanjiv-250.webp 3x" data-orig="/img/seminar/sanjiv.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Feb 21, 2020</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>2:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span>
+    </p>
+    <h3><a href="/prg-test/spring2020talk1/">An Autonomy Stack for Aerial Vehicles</a></h3>
+    <p class="talk-speaker">Sanjiv Singh</p><p class="talk-aff">CEO, Near Earth Autonomy, Consulting Professor, Carnegie Mellon University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2019">
+        <h3 class="talk-year" id="ty2019">2019</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/paley-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/paley-88.webp 1x, /prg-test/_opt/thumb/img/seminar/paley-176.webp 2x, /prg-test/_opt/thumb/img/seminar/paley-264.webp 3x" data-orig="/img/seminar/paley.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Nov 8, 2019</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>10:30 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2019talk3">Multi-vehicle Control and Autonomy for Swarming Quadrotors</a></h3>
+    <p class="talk-speaker">Derek Paley</p><p class="talk-aff">Director, Maryland Robotics Center, Willis H. Young Jr. Professor of Aerospace Engineering Education, University of Maryland, College Park</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/taeyounglee-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/taeyounglee-88.webp 1x, /prg-test/_opt/thumb/img/seminar/taeyounglee-176.webp 2x, /prg-test/_opt/thumb/img/seminar/taeyounglee-264.webp 3x" data-orig="/img/seminar/taeyounglee.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Oct 25, 2019</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>10:30 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2019talk2">Geometric Mechanics and Controls on Nonlinear Manifolds</a></h3>
+    <p class="talk-speaker">Taeyoung Lee</p><p class="talk-aff">Associate Professor, Department of Mechanical and Aerospace Engineering, George Washington University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/pratap-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/pratap-88.webp 1x, /prg-test/_opt/thumb/img/seminar/pratap-176.webp 2x, /prg-test/_opt/thumb/img/seminar/pratap-264.webp 3x" data-orig="/img/seminar/pratap.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Oct 15, 2019</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2019talk1">Algorithms for Autonomous Near Earth Sensing with Aerial, Ground, and Marine Robots</a></h3>
+    <p class="talk-speaker">Pratap Tokekar</p><p class="talk-aff">Assistant Professor, Department of Computer Science, University of Maryland, College Park</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/giuseppe-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/giuseppe-88.webp 1x, /prg-test/_opt/thumb/img/seminar/giuseppe-176.webp 2x, /prg-test/_opt/thumb/img/seminar/giuseppe-264.webp 3x" data-orig="/img/seminar/giuseppe.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Mar 29, 2019</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>11:00 AM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span>
+    </p>
+    <h3><a href="/prg-test/spring2019talk1">Autonomous Agile Human Friendly Drones</a></h3>
+    <p class="talk-speaker">Giuseppe Loianno</p><p class="talk-aff">Asst. Prof of Electrical and Computer Engineering and, Mechanical and Aerospace Engineering, Tandon School of Engineering, New York University</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+      <section class="talk-year-group" aria-labelledby="ty2018">
+        <h3 class="talk-year" id="ty2018">2018</h3>
+        <ul class="talks"><li class="talk-item">
+<article class="talk-card"><img class="talk-photo" src="/prg-test/_opt/thumb/img/seminar/scaramuzza-176.webp" srcset="/prg-test/_opt/thumb/img/seminar/scaramuzza-88.webp 1x, /prg-test/_opt/thumb/img/seminar/scaramuzza-176.webp 2x, /prg-test/_opt/thumb/img/seminar/scaramuzza-264.webp 3x" data-orig="/img/seminar/scaramuzza.jpg" data-box="88x88" alt="" loading="lazy">
+  <div class="talk-body">
+    <p class="talk-info">
+      <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></svg>Oct 26, 2018</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>2:00 PM</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>J.M. Patterson 2121</span><span class="talk-rec"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Recording</span>
+    </p>
+    <h3><a href="/prg-test/fall2018talk1">Autonomous Drone Racing</a></h3>
+    <p class="talk-speaker">Davide Scaramuzza</p><p class="talk-aff">Professor of Robotics and Perception, Department of Neuroinformatics, ETH Zurich &amp; University of Zurich and, Department of Informatics, University of Zurich</p>
+  </div><span class="talk-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></span>
+</article>
+</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="foot-mark" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-80.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-40.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-80.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-120.webp 3x" data-orig="/img/logo/prg-white.png" data-box="40x40" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <div class="foot-nav">
+      <nav aria-label="Footer">
+        <ul class="foot-links"><li><a class="foot-home" href="/prg-test/" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></a></li><li><a href="/prg-test/news.html">News</a></li><li><a href="/prg-test/current-research/">Research</a></li><li><a href="/prg-test/publications/">Publications</a></li><li><a href="/prg-test/#people">People</a></li><li><a href="/prg-test/teaching.html">Teaching</a></li><li><a href="/prg-test/seminar/">Seminar</a></li><li><a href="/prg-test/open-positions/">Join Us</a></li></ul>
+      </nav>
+      <ul class="foot-icons">
+        <li><a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu" title="info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a></li><li><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li><li><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" title="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li><li><a href="https://x.com/prgumd" rel="noopener" aria-label="X" title="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li><li><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" title="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+        <li><a href="/prg-test/location/" aria-label="Find us on campus" title="Find us"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap foot-bar-in">
+      <p>© 2026 Perception and Robotics Group, <a href="https://umd.edu/" rel="noopener" target="_blank">University of Maryland</a></p>
+      <span class="foot-sep" aria-hidden="true">|</span>
+      <p class="foot-addr"><a href="/prg-test/location/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Iribe Center for Computer Science and Engineering, University of Maryland, College Park</a></p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></g></svg></a>
+<script src="/prg-test/assets/site.js?v=tpwxhz" defer></script>
+</body>
+</html>

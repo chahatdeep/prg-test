@@ -1,0 +1,7 @@
+@InProceedings{Mitrokhin_2020_CVPR,
+author = {Mitrokhin, Anton and Hua, Zhiyuan and Fermuller, Cornelia and Aloimonos, Yiannis},
+title = {Learning Visual Motion Segmentation Using Event Surfaces},
+booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+month = {June},
+year = {2020}
+}

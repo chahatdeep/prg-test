@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMSC 477: Robotics Perception and Planning | Perception &amp; Robotics Group, UMD</title>
+<meta name="description" content="We work on active and bio-inspired perception and we test our theories by developing implementations in robotic systems, specifically autonomous drones and...">
+<meta property="og:title" content="CMSC 477: Robotics Perception and Planning">
+<meta property="og:site_name" content="Perception &amp; Robotics Group, University of Maryland">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Light or dark mode before anything is drawn: the visitor's saved choice, else dark on phones
+  // (a touch screen smaller than 600 px) and light on computers. The switch is in the header.
+  (function () {
+    var t; try { t = localStorage.getItem("prg-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/prg-test/img/logo/prg-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the page: text shows at once in a fallback font, then switches -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/prg-test/assets/site.css?v=tpwxhz">
+</head>
+<body class="course-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="brand" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-116.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-58.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-116.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-174.webp 3x" data-orig="/img/logo/prg-white.png" data-box="58x58" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark mode"><span class="theme-sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></span><span class="theme-moon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg></span></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home" style="--i:0"><a href="/prg-test/" aria-label="Home" title="Home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></span><span class="nav-home-label">Home</span></a></li>
+        <li class="" style="--i:1">
+          <a href="/prg-test/news.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span><span class="nav-label">News</span></a>
+        </li>
+        <li class="has-sub" style="--i:2">
+          <a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="m7.6 7.6 2.6 2.6M16.4 7.6l-2.6 2.6M7.6 16.4l2.6-2.6M16.4 16.4l-2.6-2.6"/><rect x="10" y="10" width="4" height="4" rx="1"/></g></svg></span><span class="nav-label">Research</span></a>
+          <ul class="sub"><li><a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg></span><span>Publications</span></a></li><li><a href="/prg-test/current-research/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 4.5V8M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.2" cy="13" r="1.2" fill="currentColor"/><circle cx="14.8" cy="13" r="1.2" fill="currentColor"/></g></svg></span><span>Current Research</span></a></li><li><a href="/prg-test/software/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></svg></span><span>Software &amp; Datasets</span></a></li><li><a href="/prg-test/research-facilities/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h9M8 20.5v-4.2l4.2-6.3 5.3 2"/><circle cx="8" cy="16.3" r="1.7"/><circle cx="12.2" cy="10" r="1.7"/><path d="m17.5 12 3-2.2M17.5 12l2.2 3"/></g></svg></span><span>Research Facilities</span></a></li>
+          </ul>
+        </li>
+        <li class="" style="--i:3">
+          <a href="/prg-test/teaching.html" aria-current="page"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></span><span class="nav-label">Teaching</span></a>
+        </li>
+        <li class="" style="--i:4">
+          <a href="/prg-test/media.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg></span><span class="nav-label">Media</span></a>
+        </li>
+        <li class="" style="--i:5">
+          <a href="/prg-test/seminar/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg></span><span class="nav-label"><b>PRG</b> Seminar</span></a>
+        </li>
+        <li class=" cta" style="--i:6">
+          <a href="/prg-test/open-positions/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></g></svg></span><span class="nav-label">Join Us</span></a>
+        </li>
+      </ul>
+      <div class="nav-social" style="--i:7">
+        <a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://x.com/prgumd" rel="noopener" aria-label="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="/prg-test/location/" aria-label="Find us on campus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head course-head">
+  <div class="wrap">
+    <p class="lede-above"><a href="/prg-test/teaching.html">Teaching</a></p>
+    <p class="course-tags"><span class="course-code">CMSC 477</span><span class="course-level"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>Undergraduate</span></p>
+    <h1>Robotics Perception and Planning</h1>
+  </div>
+</header>
+<div class="wrap">
+  <section class="course-staff" aria-labelledby="staff-h">
+    <h2 id="staff-h" class="course-staff-h">Course Staff</h2>
+    <ul class="people">
+      <li class="person"><img src="/prg-test/_opt/thumb/img/team/yiannis-220.webp" srcset="/prg-test/_opt/thumb/img/team/yiannis-120.webp 1x, /prg-test/_opt/thumb/img/team/yiannis-220.webp 2x" data-orig="/img/team/yiannis.jpg" data-box="120x120" alt="" loading="lazy">
+        <p class="person-name">Yiannis Aloimonos</p>
+        <p class="person-role">Instructor</p>
+        <p class="icon-links"><a href="https://scholar.google.com/citations?user=7QmEsOwAAAAJ" rel="noopener" aria-label="Yiannis Aloimonos: Google Scholar" title="Google Scholar" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos: LinkedIn" title="LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></p>
+      </li>
+      <li class="person"><img src="/prg-test/_opt/thumb/img/team/levi-240.webp" srcset="/prg-test/_opt/thumb/img/team/levi-120.webp 1x, /prg-test/_opt/thumb/img/team/levi-240.webp 2x, /prg-test/_opt/thumb/img/team/levi-360.webp 3x" data-orig="/img/team/levi.jpg" data-box="120x120" alt="" loading="lazy">
+        <p class="person-name">Levi Burner</p>
+        <p class="person-role">Teaching Assistant</p>
+        <p class="icon-links"><a href="http://www.aftersomemath.com/" rel="noopener" aria-label="Levi Burner: Website" title="Website" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></svg></a><a href="https://scholar.google.com/citations?user=BKY_uwoAAAAJ" rel="noopener" aria-label="Levi Burner: Google Scholar" title="Google Scholar" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></a><a href="https://www.linkedin.com/in/leviburner/" rel="noopener" aria-label="Levi Burner: LinkedIn" title="LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></p>
+      </li>
+      <li class="person"><img src="/prg-test/_opt/thumb/img/team/botao-240.webp" srcset="/prg-test/_opt/thumb/img/team/botao-120.webp 1x, /prg-test/_opt/thumb/img/team/botao-240.webp 2x, /prg-test/_opt/thumb/img/team/botao-360.webp 3x" data-orig="/img/team/botao.jpg" data-box="120x120" alt="" loading="lazy">
+        <p class="person-name">Botao He</p>
+        <p class="person-role">Teaching Assistant</p>
+        <p class="icon-links"><a href="https://bottle101.github.io/" rel="noopener" aria-label="Botao He: Website" title="Website" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></svg></a><a href="https://scholar.google.com/citations?hl=en&amp;user=9ytS6o8AAAAJ" rel="noopener" aria-label="Botao He: Google Scholar" title="Google Scholar" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></a><a href="https://github.com/Bottle101" rel="noopener" aria-label="Botao He: GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></p>
+      </li>
+    </ul>
+  </section>
+  <div class="doc">
+    <div class="prose wide course-body">
+<section class="section-card"><h2>Course Logistics</h2>
+<p>Welcome to CMSC477: Robotics Perception and Planning, a class by Prof. Yiannis Aloimonos. <a href="http://aftersomemath.com" target="_blank" rel="noopener">Levi Burner</a> and <a href="https://bottle101.github.io/" target="_blank" rel="noopener">Botao He</a> will serve as the teaching assistants.
+The course is a hands-on introduction to perception and planning for robotics, including rigid
+body transformations and rotations, dynamics and control of mobile robots/drones, graph
+based and sampling based planning algorithms, camera models
+and calibration, projective geometry, visual features, optical flow, pose estimation, RANSAC and
+Hough transform, structure from motion, visual odometry, machine learning basics, visual
+recognition and learning.
+All the class announcements will be made through Piazza. Please use Piazza to contact TAs, rather than email.
+<strong>All the projects and homeworks are to be submitted using ELMS</strong>.
+<strong>All the projects and homeworks will be coded in Python programming language</strong>.
+All the projects are to submitted in a group while the homework is to be submitted individually.</p></section>
+<section class="section-card"><h2>Pre-requisites</h2>
+<p>The student should have completed one of the courses: MATH240, MATH341, MATH461 and one from (ENEE467 or CMSC420). We recommend familiarity with Python and basic Linear Algebra.
+Restriction: Must be in the Robotics and Autonomous Systems minor; or permission of Computer Science department.</p></section>
+<section class="section-card"><h2>Lab Hours</h2>
+<p>The class will be held in CSIC 3117 every Tuesday and Thursday from 2:00pm - 2:50pm. The lab sessions will be at EAF 3119.</p>
+<p>Lab Sessions:</p>
+<ul>
+<li>
+<p>Section 0101: Monday 2:00pm - 4:50pm</p>
+</li>
+<li>
+<p>Section 0102: Wednesday 2:30pm - 5:20pm</p>
+</li>
+<li>
+<p>Extra Lab sessions:
+— Tuesday: 10:00 am - 1:00 pm
+— Thursday: 10:00 am - 1:00 pm
+— Friday: 10:00 am - 3:00 pm
+— Email the lab manager Ivan Penskiy at <a href="#" data-mail-u="ipenskiy" data-mail-d="umd.edu">ipenskiy [at] umd.edu</a> 24 hours before using one of the extra lab sessions.</p></section>
+<section class="section-card"><h2>Assignments and Grading Breakdown</h2>
+<p>There is one final examination, one homework, and 4 projects with the projects making up a
+large portion of the coursework. The projects are worked on during lab sessions.
+The grading breakdown is as follows:</p>
+</li>
+<li>
+<p>Project 0: 5% | Due: Feb 7, 2025| <a href="https://drive.google.com/file/d/1VfbwobQXeN1ELtUUeB9TZoOm3Uv8wUBP/view?usp=sharing" target="_blank" rel="noopener"> Lab Logistics</a>, <a href="https://drive.google.com/file/d/1cDLmVV9ABZ3D8UhFmGkaf8qiajTG-XUk/view?usp=sharing" target="_blank" rel="noopener"> Description</a>, <a href="https://drive.google.com/file/d/1O7MVPY4-gbRRPujESML1bBUD2R4Uvxjg/view?usp=sharing" target="_blank" rel="noopener"> Python Example Code</a></p>
+</li>
+<li>
+<p>Homework 1: 5% | Due: Feb 21, 2025| <a href="https://drive.google.com/file/d/1bj5NeIRzeVQ3UQ5TqzWPqpthgBfmSm4S" target="_blank" rel="noopener"> Description</a></p>
+</li>
+<li>
+<p>Project 1: 15% | Due: March 14, 2025| <a href="https://drive.google.com/file/d/1WxtbG5jlyWaamBPC7B65VQMpPNpVy_8C" target="_blank" rel="noopener"> Description</a></p>
+</li>
+<li>
+<p>Project 2: 15% | Due: April 14, 2025| <a href="https://docs.google.com/document/d/1WpvaY9if5qX3kvBvLHDrY3stXY8lnWac" target="_blank" rel="noopener"> Description</a>, <a href="https://docs.google.com/document/d/1VtQmcwhmu_mudYchxWm46NbHD46EF8SK" target="_blank" rel="noopener"> YOLO Tutorial</a>, <a href="https://drive.google.com/file/d/1FEyZ2B9AgRUTbyK2jWQnw62Lwf-0vGaG" target="_blank" rel="noopener"> Sample Dataset</a>, <a href="https://drive.google.com/file/d/1ofKCzL8UCBH3NWg4H9g7HDZy33ZhYPu4" target="_blank" rel="noopener"> Robot Arm Example</a></p>
+</li>
+<li>
+<p>Final Exam: 25% | Due: May 13, 2025 |</p>
+</li>
+<li>
+<p>Project 3: 35% | Due: May 21, 2025| <a href="https://docs.google.com/document/d/1urg7nUyF4SIMOwx68uYPEdbpUwPnCwoR" target="_blank" rel="noopener"> Description</a></p>
+</li>
+</ul></section>
+<section class="section-card"><h2>Teamwork</h2>
+<p>At the beginning of the semester students will be assigned to teams of three or, if necessary,
+teams of two. Each team will have one robot at their disposal. The teams will work on the
+projects. The homework is to be submitted individually.</p></section>
+<section class="section-card"><h2>Hardware</h2>
+<p>We will use the DJI RoboMaster as the robotic platform for this course. The robot will be controlled via a Python program running on student’s laptops.</p>
+<p><img src="/prg-test/_opt/img/logo/robomaster-320.webp" data-orig="/img/logo/robomaster.webp" alt="DJI RoboMaster logo"></p></section>
+<section class="section-card"><h2>Late Policy</h2>
+<p>It is very important to keep up with the material as the course moves quickly. To encourage this,
+late assignments are docked 20% for the first day, and 10% per day after that. However, since
+life is unpredictable, each group has four late days<strong>to spend on</strong>projects 0, 1, and 2. Late days
+push the deadline back by a day. So, to get full credit on a 2-days-late assignment, you’d need
+to use two late days. Late days can only be spent as full days (i.e., you can’t use only half a late
+day for an assignment you submit 12 hrs late).
+Participating in project 3 competition, submitting the project 3 final report, and taking the final
+exam cannot be submitted late because their due dates correspond with the final exam time
+slot, last day of finals, and last day of classes respectively. Late days cannot be used for
+homework 1.
+If you are using a late day, mention it in the title of your submission as “USING X LATE DAY(S)”</p></section>
+<section class="section-card"><h2>Collaboration Policy and Honor Code</h2>
+<p>Collaboration is encouraged, but one should know the difference between collaboration and cheating. Cheating is prohibited and will carry serious consequences. Cheating may be defined as using or attempting to use unauthorized assistance, material, or study aids in academic work or examinations. Some examples of cheating are: collaborating on an in-class exam or homework unless explicitly allowed; copying homework; handing in someone else’s work as your own; and plagiarism.
+You are welcome to collaborate with your peers on Piazza and in person. However it’s important that the work you submit is an expression of your understanding, and not merely something you copied from a peer. So, we place strict limits on collaboration:</p>
+<ul>
+<li>Firstly, you must clearly cite your collaborators by name at the top of your report. This includes Piazza posts referenced.</li>
+<li>You may not share or copy each other’s code. You can discuss how your code works, and the concepts it implements, but you can’t just show someone your code.</li>
+<li>For homeworks, when it comes to formulating or writing solutions, you must work alone. For example, if you’re working with your peers on a common whiteboard, you may not simply copy from that whiteboard; you must write your answer separately, based on your own understanding of what you discussed.</li>
+</ul>
+<p>You may use free and publicly available sources, such as books, journal and conference publications, and web pages, as research material for your answers. (You will not lose points for using external sources.)
+You may not use any service that involves payment, and you must clearly and explicitly cite all outside sources and materials that you made use of. We consider the use of uncited external sources as portraying someone else’s work as your own, and as such it is a violation of the University’s policies on academic dishonesty. Instances will be dealt with harshly and typically result in a failing course grade.
+Unless otherwise specified, you should assume that that the <a href="http://www.president.umd.edu/policies/iii100a.html" target="_blank" rel="noopener">UMD Code of Academic Integrity</a> applies.</p></section>
+    </div>
+  </div>
+  <p class="back"><a href="/prg-test/teaching.html">All courses</a></p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="foot-mark" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-80.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-40.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-80.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-120.webp 3x" data-orig="/img/logo/prg-white.png" data-box="40x40" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <div class="foot-nav">
+      <nav aria-label="Footer">
+        <ul class="foot-links"><li><a class="foot-home" href="/prg-test/" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></a></li><li><a href="/prg-test/news.html">News</a></li><li><a href="/prg-test/current-research/">Research</a></li><li><a href="/prg-test/publications/">Publications</a></li><li><a href="/prg-test/#people">People</a></li><li><a href="/prg-test/teaching.html">Teaching</a></li><li><a href="/prg-test/seminar/">Seminar</a></li><li><a href="/prg-test/open-positions/">Join Us</a></li></ul>
+      </nav>
+      <ul class="foot-icons">
+        <li><a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu" title="info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a></li><li><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li><li><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" title="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li><li><a href="https://x.com/prgumd" rel="noopener" aria-label="X" title="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li><li><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" title="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+        <li><a href="/prg-test/location/" aria-label="Find us on campus" title="Find us"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap foot-bar-in">
+      <p>© 2026 Perception and Robotics Group, <a href="https://umd.edu/" rel="noopener" target="_blank">University of Maryland</a></p>
+      <span class="foot-sep" aria-hidden="true">|</span>
+      <p class="foot-addr"><a href="/prg-test/location/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Iribe Center for Computer Science and Engineering, University of Maryland, College Park</a></p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></g></svg></a>
+<script src="/prg-test/assets/site.js?v=tpwxhz" defer></script>
+</body>
+</html>

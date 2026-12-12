@@ -1,0 +1,5 @@
+@misc{1903.07520,
+Author = {Anton Mitrokhin and Chengxi Ye and Cornelia Fermuller and Yiannis Aloimonos and Tobi Delbruck},
+Title = {EV-IMO: Motion Segmentation Dataset and Learning Pipeline for Event Cameras},
+Year = {2019},
+}

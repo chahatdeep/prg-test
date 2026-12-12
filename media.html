@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media | Perception &amp; Robotics Group, UMD</title>
+<meta name="description" content="We work on active and bio-inspired perception and we test our theories by developing implementations in robotic systems, specifically autonomous drones and...">
+<meta property="og:title" content="Media">
+<meta property="og:site_name" content="Perception &amp; Robotics Group, University of Maryland">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Light or dark mode before anything is drawn: the visitor's saved choice, else dark on phones
+  // (a touch screen smaller than 600 px) and light on computers. The switch is in the header.
+  (function () {
+    var t; try { t = localStorage.getItem("prg-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/prg-test/img/logo/prg-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the page: text shows at once in a fallback font, then switches -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/prg-test/assets/site.css?v=tpwxhz">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="brand" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-116.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-58.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-116.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-174.webp 3x" data-orig="/img/logo/prg-white.png" data-box="58x58" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark mode"><span class="theme-sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></span><span class="theme-moon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg></span></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home" style="--i:0"><a href="/prg-test/" aria-label="Home" title="Home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></span><span class="nav-home-label">Home</span></a></li>
+        <li class="" style="--i:1">
+          <a href="/prg-test/news.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span><span class="nav-label">News</span></a>
+        </li>
+        <li class="has-sub" style="--i:2">
+          <a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="m7.6 7.6 2.6 2.6M16.4 7.6l-2.6 2.6M7.6 16.4l2.6-2.6M16.4 16.4l-2.6-2.6"/><rect x="10" y="10" width="4" height="4" rx="1"/></g></svg></span><span class="nav-label">Research</span></a>
+          <ul class="sub"><li><a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg></span><span>Publications</span></a></li><li><a href="/prg-test/current-research/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 4.5V8M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.2" cy="13" r="1.2" fill="currentColor"/><circle cx="14.8" cy="13" r="1.2" fill="currentColor"/></g></svg></span><span>Current Research</span></a></li><li><a href="/prg-test/software/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></svg></span><span>Software &amp; Datasets</span></a></li><li><a href="/prg-test/research-facilities/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h9M8 20.5v-4.2l4.2-6.3 5.3 2"/><circle cx="8" cy="16.3" r="1.7"/><circle cx="12.2" cy="10" r="1.7"/><path d="m17.5 12 3-2.2M17.5 12l2.2 3"/></g></svg></span><span>Research Facilities</span></a></li>
+          </ul>
+        </li>
+        <li class="" style="--i:3">
+          <a href="/prg-test/teaching.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></span><span class="nav-label">Teaching</span></a>
+        </li>
+        <li class="" style="--i:4">
+          <a href="/prg-test/media.html" aria-current="page"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg></span><span class="nav-label">Media</span></a>
+        </li>
+        <li class="" style="--i:5">
+          <a href="/prg-test/seminar/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg></span><span class="nav-label"><b>PRG</b> Seminar</span></a>
+        </li>
+        <li class=" cta" style="--i:6">
+          <a href="/prg-test/open-positions/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></g></svg></span><span class="nav-label">Join Us</span></a>
+        </li>
+      </ul>
+      <div class="nav-social" style="--i:7">
+        <a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://x.com/prgumd" rel="noopener" aria-label="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="/prg-test/location/" aria-label="Find us on campus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Media</h1>
+    <p class="lede">The lab in the news: 87 stories and counting.</p>
+    <ul class="follow"><li><a class="follow-btn" href="https://x.com/prgumd" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg><span>Follow @prgumd</span></a></li><li><a class="follow-btn" href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg><span>PRG on YouTube</span></a></li><li><a class="follow-btn" href="https://github.com/prgumd" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>PRG on GitHub</span></a></li>
+    </ul>
+  </div>
+</header>
+<div class="wrap">
+  <section class="pod-card" aria-label="Podcast: Before Language, There Was Intelligence — Yiannis Aloimonos">
+    <div class="pod-video embed"><a class="yt" href="https://www.youtube.com/watch?v=hVfAAQbcz20" data-yt="https://www.youtube.com/embed/hVfAAQbcz20?autoplay=1" data-title="Before Language, There Was Intelligence — Yiannis Aloimonos" aria-label="Play Before Language, There Was Intelligence — Yiannis Aloimonos"><img src="https://i.ytimg.com/vi/hVfAAQbcz20/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2S12.7.2 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></a></div>
+    <div class="pod-text">
+      <p class="pod-kind"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg>Podcast</p>
+      <h2 class="pod-title">Before Language, There Was Intelligence — Yiannis Aloimonos</h2><p class="pod-show">Neuroscience, Downstream</p>
+      <p class="pod-cta"><a class="btn" href="https://www.youtube.com/watch?v=hVfAAQbcz20" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg>Watch on YouTube</a></p>
+    </div>
+  </section>
+
+  <section class="press-section" aria-labelledby="cov-h">
+    <h2 id="cov-h">In the Press</h2>
+    <div class="pub-tools press-tools">
+      <label class="filter"><span class="vh">Filter stories</span>
+        <input type="search" data-filter=".press-item" data-count="press-count" data-noun="stories" placeholder="Filter by headline or outlet" autocomplete="off">
+      </label>
+      <p class="count" id="press-count" aria-live="polite"></p>
+    </div>
+    <ul class="press">
+      <li class="press-item">
+        <a href="https://newsus.cgtn.com/news/2026-07-04/Insects-inspire-smarter-AI-1OuBXMbG0vu/index.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/newsus.cgtn.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/newsus.cgtn.com-26.webp 1x, /prg-test/_opt/thumb/img/press/newsus.cgtn.com-52.webp 2x, /prg-test/_opt/thumb/img/press/newsus.cgtn.com-78.webp 3x" data-orig="/img/press/newsus.cgtn.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">CGTN America</span><span class="press-domain">newsus.cgtn.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Insect inspire smarter AI</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://today.umd.edu/to-protect-rhinos-researchers-turn-to-new-ai-tech" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/today.umd.edu-52.webp" srcset="/prg-test/_opt/thumb/img/press/today.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/today.umd.edu-52.webp 2x, /prg-test/_opt/thumb/img/press/today.umd.edu-78.webp 3x" data-orig="/img/press/today.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Maryland Today</span><span class="press-domain">today.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">To Protect Rhinos, Researchers Turn to New AI Tech</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.baltimoresun.com/2025/10/17/honeybee-drone-ai/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/baltimoresun.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/baltimoresun.com-26.webp 1x, /prg-test/_opt/thumb/img/press/baltimoresun.com-52.webp 2x, /prg-test/_opt/thumb/img/press/baltimoresun.com-78.webp 3x" data-orig="/img/press/baltimoresun.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Baltimore Sun</span><span class="press-domain">baltimoresun.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Big AI models don’t fit on tiny drones, so we study how honeybees make fast, efficient decisions</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://robotics.altmetric.com/details/163933474/news" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Altmetric</span><span class="press-domain">robotics.altmetric.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">AMI-EV gets reported by Spektrum, SciTech Daily, Tech Times, Heise and optics.org, now covered by 23 media outlets</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://robotics.altmetric.com/details/163933474/news" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Altmetric</span><span class="press-domain">robotics.altmetric.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">AMI-EV gets reported by The Engineer, Science Daily, Tech Times and INKL</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://x.com/NEIDirector/status/1811460530273432041" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/x.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/x.com-26.webp 1x, /prg-test/_opt/thumb/img/press/x.com-52.webp 2x, /prg-test/_opt/thumb/img/press/x.com-78.webp 3x" data-orig="/img/press/x.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">X</span><span class="press-domain">x.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">AMI-EV gets tweeted by multiple users, including @SciRobotics and @NEIDirector</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://today.umd.edu/researchers-new-camera-was-inspired-by-human-vision" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/today.umd.edu-52.webp" srcset="/prg-test/_opt/thumb/img/press/today.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/today.umd.edu-52.webp 2x, /prg-test/_opt/thumb/img/press/today.umd.edu-78.webp 3x" data-orig="/img/press/today.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Maryland Today</span><span class="press-domain">today.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">PRG&#39;s newly invented camera AMI-EV gets reported by 10+ media, including Maryland Today, ACM TechNews and MSN</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.cs.umd.edu/article/2021/10/two-former-graduate-students-receive-larry-s-davis-doctoral-dissertation-award" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/cs.umd.edu-32.webp" srcset="/prg-test/_opt/thumb/img/press/cs.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/cs.umd.edu-32.webp 2x" data-orig="/img/press/cs.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">UMD-CS</span><span class="press-domain">cs.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Dr. Nitin J. Sanket wins the Larry S. Davis Doctoral Award for research excellence</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://today.umd.edu/a-new-vision-for-violin-instruction" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/today.umd.edu-52.webp" srcset="/prg-test/_opt/thumb/img/press/today.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/today.umd.edu-52.webp 2x, /prg-test/_opt/thumb/img/press/today.umd.edu-78.webp 3x" data-orig="/img/press/today.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Maryland Today</span><span class="press-domain">today.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">A new Vision for Violin Instruction</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.youtube.com/watch?v=oVZnE46A804" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/youtube.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/youtube.com-26.webp 1x, /prg-test/_opt/thumb/img/press/youtube.com-52.webp 2x, /prg-test/_opt/thumb/img/press/youtube.com-78.webp 3x" data-orig="/img/press/youtube.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Voice of America</span><span class="press-domain">youtube.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">PRG&#39;s interview with Voice of America on Bee Drones</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://today.umd.edu/computer-scientist-creates-hive-ideas-drones-83562028-be87-45c7-84ed-1f508ee00f20" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/today.umd.edu-52.webp" srcset="/prg-test/_opt/thumb/img/press/today.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/today.umd.edu-52.webp 2x, /prg-test/_opt/thumb/img/press/today.umd.edu-78.webp 3x" data-orig="/img/press/today.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Maryland Today</span><span class="press-domain">today.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Computer Scientist Creates Hive of Ideas for Drones</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://dronedj.com/2021/08/04/drones-pollination-bees/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/dronedj.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/dronedj.com-26.webp 1x, /prg-test/_opt/thumb/img/press/dronedj.com-52.webp 2x, /prg-test/_opt/thumb/img/press/dronedj.com-78.webp 3x" data-orig="/img/press/dronedj.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">DroneDJ</span><span class="press-domain">dronedj.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">This tiny drone can pollinate crops to help overworked bees</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.youtube.com/watch?v=oVZnE46A804" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/youtube.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/youtube.com-26.webp 1x, /prg-test/_opt/thumb/img/press/youtube.com-52.webp 2x, /prg-test/_opt/thumb/img/press/youtube.com-78.webp 3x" data-orig="/img/press/youtube.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Voice of America</span><span class="press-domain">youtube.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">PRG&#39;s interview with Voice of America on Event Cameras</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://phys.org/news/2019-05-robots-hyperdimensional-theory-ai.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/phys.org-52.webp" srcset="/prg-test/_opt/thumb/img/press/phys.org-26.webp 1x, /prg-test/_opt/thumb/img/press/phys.org-52.webp 2x, /prg-test/_opt/thumb/img/press/phys.org-78.webp 3x" data-orig="/img/press/phys.org.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Phys.org</span><span class="press-domain">phys.org</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Helping robots remember: Hyperdimensional computing theory could change the way AI works</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.crowdsupply.com/stereopi/stereopi/updates/stereopi-powered-drones-and-the-stereopi-v2" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/crowdsupply.com-32.webp" srcset="/prg-test/_opt/thumb/img/press/crowdsupply.com-26.webp 1x, /prg-test/_opt/thumb/img/press/crowdsupply.com-32.webp 2x" data-orig="/img/press/crowdsupply.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">CrowdSupply</span><span class="press-domain">crowdsupply.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">StereoPi-based AI-accelerated drones</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://mashable.com/video/drone-uses-ai-to-dodge-objects-thrown-at-it" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/mashable.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/mashable.com-26.webp 1x, /prg-test/_opt/thumb/img/press/mashable.com-52.webp 2x, /prg-test/_opt/thumb/img/press/mashable.com-78.webp 3x" data-orig="/img/press/mashable.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Mashable</span><span class="press-domain">mashable.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">This drone relies on AI to dodge objects thrown at it</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://futurism.com/the-byte/watch-drones-dodge-stuff-thrown" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/futurism.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/futurism.com-26.webp 1x, /prg-test/_opt/thumb/img/press/futurism.com-52.webp 2x, /prg-test/_opt/thumb/img/press/futurism.com-78.webp 3x" data-orig="/img/press/futurism.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Futurism</span><span class="press-domain">futurism.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Watch This Drone Expertly Dodge Stuff Thrown At It</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://spectrum.ieee.org/automaton/robotics/drones/insectinspired-vision-system-helps-drones-pass-through-small-gaps" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/spectrum.ieee.org-52.webp" srcset="/prg-test/_opt/thumb/img/press/spectrum.ieee.org-26.webp 1x, /prg-test/_opt/thumb/img/press/spectrum.ieee.org-52.webp 2x, /prg-test/_opt/thumb/img/press/spectrum.ieee.org-78.webp 3x" data-orig="/img/press/spectrum.ieee.org.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">IEEE Spectrum</span><span class="press-domain">spectrum.ieee.org</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Insect-Inspired Vision System Helps Drones Pass Through Small Gaps</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://news.developer.nvidia.com/insect-inspired-drone-uses-ai-to-fly-through-narrow-gaps/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/news.developer.nvidia.com-48.webp" srcset="/prg-test/_opt/thumb/img/press/news.developer.nvidia.com-26.webp 1x, /prg-test/_opt/thumb/img/press/news.developer.nvidia.com-48.webp 2x" data-orig="/img/press/news.developer.nvidia.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">NVIDIA</span><span class="press-domain">news.developer.nvidia.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Insect-Inspired Drone Uses AI to Fly Through Narrow Gaps</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://techcrunch.com/2018/09/12/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/techcrunch.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/techcrunch.com-26.webp 1x, /prg-test/_opt/thumb/img/press/techcrunch.com-52.webp 2x, /prg-test/_opt/thumb/img/press/techcrunch.com-78.webp 3x" data-orig="/img/press/techcrunch.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">TechCrunch</span><span class="press-domain">techcrunch.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.cs.umd.edu/article/2018/09/prgs-work-gapflyt-highlighted-ieee-spectrum-media" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/cs.umd.edu-32.webp" srcset="/prg-test/_opt/thumb/img/press/cs.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/cs.umd.edu-32.webp 2x" data-orig="/img/press/cs.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">University of Maryland CS</span><span class="press-domain">cs.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">PRG&#39;s work Gapflyt highlighted in IEEE Spectrum media</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://technologynewsupdate.com/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Technology News Update</span><span class="press-domain">technologynewsupdate.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.deepfind.org/new-techniques-teach-drones-to-fly-through-small-holes" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">DeepFind</span><span class="press-domain">deepfind.org</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://robotics.umd.edu/news/news_story.php?id=11538&amp;utm_source=Publicate&amp;utm_medium=URL&amp;utm_content=GapFlyt+helps+aerial+robots+navigate+more+like+birds+and+insects&amp;utm_campaign=180802-WEB" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/robotics.umd.edu-48.webp" srcset="/prg-test/_opt/thumb/img/press/robotics.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/robotics.umd.edu-48.webp 2x" data-orig="/img/press/robotics.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Maryland Robotics Center</span><span class="press-domain">robotics.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">GapFlyt helps aerial robots navigate more like birds and insects</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://usa-sciencenews.com/2018/09/12/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/usa-sciencenews.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/usa-sciencenews.com-26.webp 1x, /prg-test/_opt/thumb/img/press/usa-sciencenews.com-52.webp 2x, /prg-test/_opt/thumb/img/press/usa-sciencenews.com-78.webp 3x" data-orig="/img/press/usa-sciencenews.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">USA Science News</span><span class="press-domain">usa-sciencenews.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://dronebelow.com/2018/09/14/flying-drones-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/dronebelow.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/dronebelow.com-26.webp 1x, /prg-test/_opt/thumb/img/press/dronebelow.com-52.webp 2x, /prg-test/_opt/thumb/img/press/dronebelow.com-78.webp 3x" data-orig="/img/press/dronebelow.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">DroneBelow</span><span class="press-domain">dronebelow.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Flying Drones Through Small Holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://jp.techcrunch.com/2018/09/14/2018-09-12-new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Japan Tech Crunch</span><span class="press-domain">jp.techcrunch.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Technique for educating optical flow in drone and passing small holes at high speed</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://portail.free.fr/tech-web/sciences/7860591_20180914_biomimetisme-un-drone-inspire-des-oiseaux-pour-se-faufiler-a-haute-vitesse.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/portail.free.fr-52.webp" srcset="/prg-test/_opt/thumb/img/press/portail.free.fr-26.webp 1x, /prg-test/_opt/thumb/img/press/portail.free.fr-52.webp 2x, /prg-test/_opt/thumb/img/press/portail.free.fr-60.webp 3x" data-orig="/img/press/portail.free.fr.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Free.fr</span><span class="press-domain">portail.free.fr</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Biomimétisme : un drone inspiré des oiseaux pour se faufiler à haute vitesse</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.uasvision.com/2018/09/14/teaching-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/uasvision.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/uasvision.com-26.webp 1x, /prg-test/_opt/thumb/img/press/uasvision.com-52.webp 2x, /prg-test/_opt/thumb/img/press/uasvision.com-78.webp 3x" data-orig="/img/press/uasvision.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">UAS Vision</span><span class="press-domain">uasvision.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Teaching Drones to Fly Through Small Holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.rotordronemag.com/bee-drone-flies-like-an-insect/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Rotor Drone</span><span class="press-domain">rotordronemag.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">“Bee Drone” Flies Like an Insect</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.futura-sciences.com/tech/actualites/drone-biomimetisme-drone-inspire-oiseaux-faufiler-haute-vitesse-65615/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/futura-sciences.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/futura-sciences.com-26.webp 1x, /prg-test/_opt/thumb/img/press/futura-sciences.com-52.webp 2x, /prg-test/_opt/thumb/img/press/futura-sciences.com-78.webp 3x" data-orig="/img/press/futura-sciences.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Futura Sciences</span><span class="press-domain">futura-sciences.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Un drone inspiré des oiseaux pour se faufiler à haute vitesse</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://techxplore.com/news/2018-09-gapflyt-quadrotors-lesson-bees.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/techxplore.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/techxplore.com-26.webp 1x, /prg-test/_opt/thumb/img/press/techxplore.com-52.webp 2x, /prg-test/_opt/thumb/img/press/techxplore.com-78.webp 3x" data-orig="/img/press/techxplore.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Tech Xplore</span><span class="press-domain">techxplore.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">GapFlyt gives flying quadrotors a lesson in bees</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://znews24.com/new-techniques-teach-drones-to-fly-through-small-holes-techcrunch/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">ZNews</span><span class="press-domain">znews24.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New strategies educate drones to fly by means of small holes – TechCrunch</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://varfix.com/News/Details/new-techniques-teach-drones-to-fly-through-small-holes" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Varfix</span><span class="press-domain">varfix.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.newslocker.com/en-au/news/gadgets/new-techniques-teach-drones-to-fly-through-small-holes/view/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/newslocker.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/newslocker.com-26.webp 1x, /prg-test/_opt/thumb/img/press/newslocker.com-52.webp 2x, /prg-test/_opt/thumb/img/press/newslocker.com-64.webp 3x" data-orig="/img/press/newslocker.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">News Locker</span><span class="press-domain">newslocker.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://thehubnny.com/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/thehubnny.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/thehubnny.com-26.webp 1x, /prg-test/_opt/thumb/img/press/thehubnny.com-52.webp 2x, /prg-test/_opt/thumb/img/press/thehubnny.com-78.webp 3x" data-orig="/img/press/thehubnny.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">HubNNY</span><span class="press-domain">thehubnny.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://newsrnd.com/khoa-hoc-cong-nghe/--cac-ky-thuat-moi-day-may-bay-khong-nguoi-lai-bay-qua-cac-lo-nho-.rkQT758d7.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">News RND</span><span class="press-domain">newsrnd.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Các kỹ thuật mới dạy máy bay không người lái bay qua các lỗ nhỏ</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.tekcrispy.com/2018/09/12/gapflyt-vuelo-drones-insectos/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/tekcrispy.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/tekcrispy.com-26.webp 1x, /prg-test/_opt/thumb/img/press/tekcrispy.com-52.webp 2x, /prg-test/_opt/thumb/img/press/tekcrispy.com-78.webp 3x" data-orig="/img/press/tekcrispy.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">TekCrispy</span><span class="press-domain">tekcrispy.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">GapFlyt, la novedosa técnica que enseñará a volar Drones como insectos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://testwebusa.000webhostapp.com/2018/09/new-techniques-teach-drones-to-fly-through-small-holes" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">TestWebUSA</span><span class="press-domain">testwebusa.000webhostapp.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://dronedj.com/2018/09/13/drones-fly-through-tight-spaces/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/dronedj.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/dronedj.com-26.webp 1x, /prg-test/_opt/thumb/img/press/dronedj.com-52.webp 2x, /prg-test/_opt/thumb/img/press/dronedj.com-78.webp 3x" data-orig="/img/press/dronedj.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">DroneDJ</span><span class="press-domain">dronedj.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Autonomously fly through tight spaces</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://dronelife.com/2018/09/12/teaching-drones-to-travel-in-small-spaces-by-watching-the-birds-and-the-bees/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/dronelife.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/dronelife.com-26.webp 1x, /prg-test/_opt/thumb/img/press/dronelife.com-52.webp 2x, /prg-test/_opt/thumb/img/press/dronelife.com-78.webp 3x" data-orig="/img/press/dronelife.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">DroneLife</span><span class="press-domain">dronelife.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Teaching Drones to Travel in Small spaces by Watching the Birds and the Bees</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.releasesoon.com/new-strategies-train-drones-to-fly-by-means-of-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/releasesoon.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/releasesoon.com-26.webp 1x, /prg-test/_opt/thumb/img/press/releasesoon.com-52.webp 2x, /prg-test/_opt/thumb/img/press/releasesoon.com-78.webp 3x" data-orig="/img/press/releasesoon.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">ReleaseSoon</span><span class="press-domain">releasesoon.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New Strategies Train Drones To Fly By Means Of Small Holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.ecnmag.com/videos/2018/09/video-bio-inspired-quadcopter-takes-minimalist-approach" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/ecnmag.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/ecnmag.com-26.webp 1x, /prg-test/_opt/thumb/img/press/ecnmag.com-52.webp 2x, /prg-test/_opt/thumb/img/press/ecnmag.com-78.webp 3x" data-orig="/img/press/ecnmag.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">ECN</span><span class="press-domain">ecnmag.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Bio-Inspired Quadcopter Takes a Minimalist Approach</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://inside.com/campaigns/inside-drones-2018-09-12-8438" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/inside.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/inside.com-26.webp 1x, /prg-test/_opt/thumb/img/press/inside.com-52.webp 2x, /prg-test/_opt/thumb/img/press/inside.com-64.webp 3x" data-orig="/img/press/inside.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Inside Drones</span><span class="press-domain">inside.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Researchers are teaching drones how to fly through small holes using 3D models</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.nayanasri.com/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">Nayana Blog</span><span class="press-domain">nayanasri.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.roboticgizmos.com/gapflyt-drones-through-narrow-gaps/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/roboticgizmos.com-32.webp" srcset="/prg-test/_opt/thumb/img/press/roboticgizmos.com-26.webp 1x, /prg-test/_opt/thumb/img/press/roboticgizmos.com-32.webp 2x" data-orig="/img/press/roboticgizmos.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Robot Enthusiast</span><span class="press-domain">roboticgizmos.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Teaching Aerial Robots to go through narrow gaps</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.hdblog.it/2018/09/13/droni-insetti-nuova-tecnica-volare-varchi/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/hdblog.it-52.webp" srcset="/prg-test/_opt/thumb/img/press/hdblog.it-26.webp 1x, /prg-test/_opt/thumb/img/press/hdblog.it-52.webp 2x, /prg-test/_opt/thumb/img/press/hdblog.it-78.webp 3x" data-orig="/img/press/hdblog.it.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Droni</span><span class="press-domain">hdblog.it</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Prende spunto dagli insetti una nuova tecnica per volare nei piccoli varchi</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://kopitiambot.com/2018/09/13/new-techniques-teach-drones-to-fly-through-small-holes/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/kopitiambot.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/kopitiambot.com-26.webp 1x, /prg-test/_opt/thumb/img/press/kopitiambot.com-52.webp 2x, /prg-test/_opt/thumb/img/press/kopitiambot.com-78.webp 3x" data-orig="/img/press/kopitiambot.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Kopitiam Bot</span><span class="press-domain">kopitiambot.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New techniques teach drones to fly through small holes</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.robothusiast.com/gapflyt-teaching-aerial-robots-to-go-through-narrow-gaps/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/robothusiast.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/robothusiast.com-26.webp 1x, /prg-test/_opt/thumb/img/press/robothusiast.com-52.webp 2x, /prg-test/_opt/thumb/img/press/robothusiast.com-78.webp 3x" data-orig="/img/press/robothusiast.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Robotic Gizmos</span><span class="press-domain">robothusiast.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">GapFlyt: Teaching Aerial Robots To Go Through Narrow Gaps</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://cmns.umd.edu/news-events/features/2708" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/cmns.umd.edu-52.webp" srcset="/prg-test/_opt/thumb/img/press/cmns.umd.edu-26.webp 1x, /prg-test/_opt/thumb/img/press/cmns.umd.edu-52.webp 2x, /prg-test/_opt/thumb/img/press/cmns.umd.edu-64.webp 3x" data-orig="/img/press/cmns.umd.edu.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">UMD College of Computer, Mathematical &amp; Natural Sciences</span><span class="press-domain">cmns.umd.edu</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn to Use Kitchen Tools by Watching YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://spectrum.ieee.org/automaton/robotics/artificial-intelligence/robots-learning-to-cook-by-watching-youtube-videos" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/spectrum.ieee.org-52.webp" srcset="/prg-test/_opt/thumb/img/press/spectrum.ieee.org-26.webp 1x, /prg-test/_opt/thumb/img/press/spectrum.ieee.org-52.webp 2x, /prg-test/_opt/thumb/img/press/spectrum.ieee.org-78.webp 3x" data-orig="/img/press/spectrum.ieee.org.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">IEEE Spectrum</span><span class="press-domain">spectrum.ieee.org</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robot, watch this YouTube video and then make me a sandwich</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.darpa.mil/news-events/2015-04-23-2" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span>
+            <span class="press-src"><span class="press-name">DARPA</span><span class="press-domain">darpa.mil</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn to Perform Tasks by “Watching” YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.computerworld.com/article/2878354/darpa-teaches-robots-to-cook-by-watching-youtube.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/computerworld.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/computerworld.com-26.webp 1x, /prg-test/_opt/thumb/img/press/computerworld.com-52.webp 2x, /prg-test/_opt/thumb/img/press/computerworld.com-78.webp 3x" data-orig="/img/press/computerworld.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Computer World</span><span class="press-domain">computerworld.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA teaches robots to cook by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.chinatopix.com/articles/35083/20150131/robots-can-now-learn-how-to-cook-by-watching-youtube-videos.htm" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/chinatopix.com-48.webp" srcset="/prg-test/_opt/thumb/img/press/chinatopix.com-26.webp 1x, /prg-test/_opt/thumb/img/press/chinatopix.com-48.webp 2x" data-orig="/img/press/chinatopix.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">CHINA TOPIX</span><span class="press-domain">chinatopix.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn to Cook by Watching YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.cnet.com/news/robots-learning-to-cook-by-watching-youtube-videos/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/cnet.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/cnet.com-26.webp 1x, /prg-test/_opt/thumb/img/press/cnet.com-52.webp 2x, /prg-test/_opt/thumb/img/press/cnet.com-78.webp 3x" data-orig="/img/press/cnet.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Cnet</span><span class="press-domain">cnet.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots learn to cook by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.columbiachronicle.com/health_and_tech/article_8c27dc80-a35b-11e4-bcd1-1769489cb01d.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/columbiachronicle.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/columbiachronicle.com-26.webp 1x, /prg-test/_opt/thumb/img/press/columbiachronicle.com-52.webp 2x, /prg-test/_opt/thumb/img/press/columbiachronicle.com-70.webp 3x" data-orig="/img/press/columbiachronicle.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">The Columbia Chronicle</span><span class="press-domain">columbiachronicle.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Cooking robot may offer artificial culinary intelligence</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://dailysciencejournal.com/new-robot-learning-cooking-youtube-videos/21026/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/dailysciencejournal.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/dailysciencejournal.com-26.webp 1x, /prg-test/_opt/thumb/img/press/dailysciencejournal.com-52.webp 2x, /prg-test/_opt/thumb/img/press/dailysciencejournal.com-78.webp 3x" data-orig="/img/press/dailysciencejournal.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Daily Science Journal</span><span class="press-domain">dailysciencejournal.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New Robot Learning Cooking From YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://defensesystems.com/articles/2015/01/30/darpa-msee-robot-video-learning.aspx" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/defensesystems.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/defensesystems.com-26.webp 1x, /prg-test/_opt/thumb/img/press/defensesystems.com-52.webp 2x, /prg-test/_opt/thumb/img/press/defensesystems.com-78.webp 3x" data-orig="/img/press/defensesystems.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Defense Systems</span><span class="press-domain">defensesystems.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Meet the robot that learns by watching videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.esbtrib.com/2015/02/02/4858/reseachers-say-robot-can-cook-without-using-recipe-book/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/esbtrib.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/esbtrib.com-26.webp 1x, /prg-test/_opt/thumb/img/press/esbtrib.com-52.webp 2x, /prg-test/_opt/thumb/img/press/esbtrib.com-78.webp 3x" data-orig="/img/press/esbtrib.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Empire State Tribune</span><span class="press-domain">esbtrib.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Other robots can jump and run but this one can copy what they see instantly</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.engadget.com/2015/01/30/darpa-robot-videos/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/engadget.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/engadget.com-26.webp 1x, /prg-test/_opt/thumb/img/press/engadget.com-52.webp 2x, /prg-test/_opt/thumb/img/press/engadget.com-78.webp 3x" data-orig="/img/press/engadget.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Engadget</span><span class="press-domain">engadget.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA&#39;s new tech lets robots learn from YouTube videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.fastcompany.com/3041750/robots-learn-to-cook-food-by-watching-youtube-videos" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/fastcompany.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/fastcompany.com-26.webp 1x, /prg-test/_opt/thumb/img/press/fastcompany.com-52.webp 2x, /prg-test/_opt/thumb/img/press/fastcompany.com-78.webp 3x" data-orig="/img/press/fastcompany.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Fast Company</span><span class="press-domain">fastcompany.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn To Cook Food By Watching YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.gadgetgestures.com/google-robot-capable-learning-watching-instructional-videos/83413596" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/gadgetgestures.com-48.webp" srcset="/prg-test/_opt/thumb/img/press/gadgetgestures.com-26.webp 1x, /prg-test/_opt/thumb/img/press/gadgetgestures.com-48.webp 2x" data-orig="/img/press/gadgetgestures.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Gadget Gestures</span><span class="press-domain">gadgetgestures.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Google Robot Is Capable of Learning by Watching Instructional Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://gigaom.com/2015/01/30/move-over-emeril-robot-learns-how-to-prep-food-from-youtube/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/gigaom.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/gigaom.com-26.webp 1x, /prg-test/_opt/thumb/img/press/gigaom.com-52.webp 2x, /prg-test/_opt/thumb/img/press/gigaom.com-78.webp 3x" data-orig="/img/press/gigaom.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Gigaom</span><span class="press-domain">gigaom.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Move over Emeril: Robot learns how to prep food from YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.hngn.com/articles/65387/20150130/robots-learn-to-cook-dinner-by-simply-watching-a-youtube-video.htm" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/hngn.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/hngn.com-26.webp 1x, /prg-test/_opt/thumb/img/press/hngn.com-52.webp 2x, /prg-test/_opt/thumb/img/press/hngn.com-78.webp 3x" data-orig="/img/press/hngn.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">HNGN</span><span class="press-domain">hngn.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn To Cook Dinner By Simply Watching A YouTube Video</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.immortal.org/4952/robot-learns-cook-watching-videos-youtube/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/immortal.org-52.webp" srcset="/prg-test/_opt/thumb/img/press/immortal.org-26.webp 1x, /prg-test/_opt/thumb/img/press/immortal.org-52.webp 2x, /prg-test/_opt/thumb/img/press/immortal.org-78.webp 3x" data-orig="/img/press/immortal.org.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Immortal News</span><span class="press-domain">immortal.org</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robot Learns to Cook by Watching How-to Videos on YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.independent.co.uk/life-style/gadgets-and-tech/news/youtube-videos-are-teaching-military-robots-of-the-future-to-cook-10020237.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/independent.co.uk-52.webp" srcset="/prg-test/_opt/thumb/img/press/independent.co.uk-26.webp 1x, /prg-test/_opt/thumb/img/press/independent.co.uk-52.webp 2x, /prg-test/_opt/thumb/img/press/independent.co.uk-78.webp 3x" data-orig="/img/press/independent.co.uk.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Independent</span><span class="press-domain">independent.co.uk</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Youtube Videos are teaching Military Robots of the future to cook</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.inquisitr.com/1802585/darpa-robot-ai-learns-to-cook-by-watching-youtube-videos/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/inquisitr.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/inquisitr.com-26.webp 1x, /prg-test/_opt/thumb/img/press/inquisitr.com-52.webp 2x, /prg-test/_opt/thumb/img/press/inquisitr.com-78.webp 3x" data-orig="/img/press/inquisitr.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Inquistr</span><span class="press-domain">inquisitr.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA’s Robot AI Learns To Cook By Watching YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.itworld.com/article/2878194/militaryfunded-robots-can-learn-by-watching-youtube.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/itworld.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/itworld.com-26.webp 1x, /prg-test/_opt/thumb/img/press/itworld.com-52.webp 2x, /prg-test/_opt/thumb/img/press/itworld.com-78.webp 3x" data-orig="/img/press/itworld.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">IT World</span><span class="press-domain">itworld.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Military-funded robots can learn by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.livescience.com/49686-robot-learns-cooking-youtube.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/livescience.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/livescience.com-26.webp 1x, /prg-test/_opt/thumb/img/press/livescience.com-52.webp 2x, /prg-test/_opt/thumb/img/press/livescience.com-78.webp 3x" data-orig="/img/press/livescience.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Live Science</span><span class="press-domain">livescience.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Chef Bot? Robot Learns Cooking from YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.themarysue.com/robot-learns-to-cook/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/themarysue.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/themarysue.com-26.webp 1x, /prg-test/_opt/thumb/img/press/themarysue.com-52.webp 2x, /prg-test/_opt/thumb/img/press/themarysue.com-78.webp 3x" data-orig="/img/press/themarysue.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">The Marysue</span><span class="press-domain">themarysue.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robot Learns to Cook by Watching YouTube Videos, Just Like Us</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.mnn.com/green-tech/research-innovations/stories/robots-learn-to-cook-with-a-little-help-from-youtube" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/mnn.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/mnn.com-26.webp 1x, /prg-test/_opt/thumb/img/press/mnn.com-52.webp 2x, /prg-test/_opt/thumb/img/press/mnn.com-78.webp 3x" data-orig="/img/press/mnn.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Mother Nature Network</span><span class="press-domain">mnn.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots learn to cook with a little help from YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://natmonitor.com/2015/01/31/darpa-funded-robot-learns-to-cook-by-watching-youtube-videos/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/natmonitor.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/natmonitor.com-26.webp 1x, /prg-test/_opt/thumb/img/press/natmonitor.com-52.webp 2x, /prg-test/_opt/thumb/img/press/natmonitor.com-64.webp 3x" data-orig="/img/press/natmonitor.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">National Monitor</span><span class="press-domain">natmonitor.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA funded robot learns to cook by watching YouTube videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://newstonight.co.za/content/new-robot-learns-cooking-youtube" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/newstonight.co.za-32.webp" srcset="/prg-test/_opt/thumb/img/press/newstonight.co.za-26.webp 1x, /prg-test/_opt/thumb/img/press/newstonight.co.za-32.webp 2x" data-orig="/img/press/newstonight.co.za.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">News Tonight</span><span class="press-domain">newstonight.co.za</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">New Robot Learns Cooking From YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.networkworld.com/article/2878304/software/robots-watch-you-tube-videos-learn-to-use-cooking-tools.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/networkworld.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/networkworld.com-26.webp 1x, /prg-test/_opt/thumb/img/press/networkworld.com-52.webp 2x, /prg-test/_opt/thumb/img/press/networkworld.com-78.webp 3x" data-orig="/img/press/networkworld.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Network World</span><span class="press-domain">networkworld.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots watch “YouTube” videos, learn to use cooking tools</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.nextbigfuture.com/2015/02/darpa-robot-can-learn-tasks-from.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/nextbigfuture.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/nextbigfuture.com-26.webp 1x, /prg-test/_opt/thumb/img/press/nextbigfuture.com-52.webp 2x, /prg-test/_opt/thumb/img/press/nextbigfuture.com-78.webp 3x" data-orig="/img/press/nextbigfuture.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Next Big Future</span><span class="press-domain">nextbigfuture.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA robot can learn tasks from Youtube video and a neural net can understand video 20 times faster than a human</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.techadvisor.co.uk/feature/internet/military-funded-robots-can-learn-by-watching-youtube-3596281/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/techadvisor.co.uk-52.webp" srcset="/prg-test/_opt/thumb/img/press/techadvisor.co.uk-26.webp 1x, /prg-test/_opt/thumb/img/press/techadvisor.co.uk-52.webp 2x, /prg-test/_opt/thumb/img/press/techadvisor.co.uk-78.webp 3x" data-orig="/img/press/techadvisor.co.uk.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Tech Advisor</span><span class="press-domain">techadvisor.co.uk</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Military-funded robots can learn by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.pcmag.com/article2/0,2817,2476113,00.asp" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/pcmag.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/pcmag.com-26.webp 1x, /prg-test/_opt/thumb/img/press/pcmag.com-52.webp 2x, /prg-test/_opt/thumb/img/press/pcmag.com-78.webp 3x" data-orig="/img/press/pcmag.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">PC Mag</span><span class="press-domain">pcmag.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Are Learning to Cook by Watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.pcworld.com/article/2878192/militaryfunded-robots-can-learn-by-watching-youtube.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/pcworld.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/pcworld.com-26.webp 1x, /prg-test/_opt/thumb/img/press/pcworld.com-52.webp 2x, /prg-test/_opt/thumb/img/press/pcworld.com-78.webp 3x" data-orig="/img/press/pcworld.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">PC World</span><span class="press-domain">pcworld.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">These military-funded robots learn by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.roboticstomorrow.com/news/2015/02/02/robots-learn-to-perform-tasks-by-%E2%80%9Cwatching%E2%80%9D-youtube-videos/5415/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/roboticstomorrow.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/roboticstomorrow.com-26.webp 1x, /prg-test/_opt/thumb/img/press/roboticstomorrow.com-52.webp 2x, /prg-test/_opt/thumb/img/press/roboticstomorrow.com-64.webp 3x" data-orig="/img/press/roboticstomorrow.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Robotics Tomorrow</span><span class="press-domain">roboticstomorrow.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots Learn to Perform Tasks by “Watching” YouTube Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.slashgear.com/youtube-videos-teach-robots-to-cook-21365539/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/slashgear.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/slashgear.com-26.webp 1x, /prg-test/_opt/thumb/img/press/slashgear.com-52.webp 2x, /prg-test/_opt/thumb/img/press/slashgear.com-78.webp 3x" data-orig="/img/press/slashgear.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Slash Gear</span><span class="press-domain">slashgear.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">YouTube videos teach robots to cook</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://sputniknews.com/science/201501311017590936/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/sputniknews.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/sputniknews.com-26.webp 1x, /prg-test/_opt/thumb/img/press/sputniknews.com-52.webp 2x, /prg-test/_opt/thumb/img/press/sputniknews.com-78.webp 3x" data-orig="/img/press/sputniknews.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Sputnik News</span><span class="press-domain">sputniknews.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">US Scientists Teach Robots How to Take YouTube Cooking Lessons</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="http://www.techtimes.com/articles/30166/20150201/darpa-trains-robots-to-cook-by-watching-youtube-videos-why-its-significant.htm" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/techtimes.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/techtimes.com-26.webp 1x, /prg-test/_opt/thumb/img/press/techtimes.com-52.webp 2x, /prg-test/_opt/thumb/img/press/techtimes.com-78.webp 3x" data-orig="/img/press/techtimes.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Tech Times</span><span class="press-domain">techtimes.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">DARPA Trains Robots To Cook By Watching YouTube Videos: Why It&#39;s Significant</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.upi.com/Science_News/2015/01/30/Robot-acquires-chef-skills-via-YouTube-instructional-vids/1601422650590/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/upi.com-32.webp" srcset="/prg-test/_opt/thumb/img/press/upi.com-26.webp 1x, /prg-test/_opt/thumb/img/press/upi.com-32.webp 2x" data-orig="/img/press/upi.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">UPI</span><span class="press-domain">upi.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robot acquires chef skills via YouTube instructional videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.usatoday.com/story/tech/2015/02/04/robots-cook-youtube/22864443/" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/usatoday.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/usatoday.com-26.webp 1x, /prg-test/_opt/thumb/img/press/usatoday.com-52.webp 2x, /prg-test/_opt/thumb/img/press/usatoday.com-78.webp 3x" data-orig="/img/press/usatoday.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">USA Today</span><span class="press-domain">usatoday.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robots are learning to cook by watching YouTube</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.voanews.com/a/robot-learns-cook-watching-videos/2643440.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/voanews.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/voanews.com-26.webp 1x, /prg-test/_opt/thumb/img/press/voanews.com-52.webp 2x, /prg-test/_opt/thumb/img/press/voanews.com-78.webp 3x" data-orig="/img/press/voanews.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">VoaNews</span><span class="press-domain">voanews.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">Robot Learns to Cook by Watching Videos</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.bizjournals.com/washington/blog/fedbiz_daily/2015/01/umd-and-darpa-develop-robots-that-cook.html" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/bizjournals.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/bizjournals.com-26.webp 1x, /prg-test/_opt/thumb/img/press/bizjournals.com-52.webp 2x, /prg-test/_opt/thumb/img/press/bizjournals.com-78.webp 3x" data-orig="/img/press/bizjournals.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Biz Journals</span><span class="press-domain">bizjournals.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">UMD and DARPA develop robots that cook</span>
+        </a>
+      </li>
+      <li class="press-item">
+        <a href="https://www.washingtonpost.com/news/grade-point/wp/2015/02/26/this-robot-at-u-md-taught-itself-to-cook-by-watching-youtube/?utm_term=.b0d73c5d5ca7" rel="noopener" target="_blank">
+          <span class="press-head">
+            <span class="press-logo"><img src="/prg-test/_opt/thumb/img/press/washingtonpost.com-52.webp" srcset="/prg-test/_opt/thumb/img/press/washingtonpost.com-26.webp 1x, /prg-test/_opt/thumb/img/press/washingtonpost.com-52.webp 2x, /prg-test/_opt/thumb/img/press/washingtonpost.com-78.webp 3x" data-orig="/img/press/washingtonpost.com.png" data-box="26x26" alt="" loading="lazy"></span>
+            <span class="press-src"><span class="press-name">Washington Post</span><span class="press-domain">washingtonpost.com</span></span>
+            <span class="press-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></svg></span>
+          </span>
+          <span class="press-title">This robot at U-Md. taught itself to cook by watching YouTube</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="foot-mark" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-80.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-40.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-80.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-120.webp 3x" data-orig="/img/logo/prg-white.png" data-box="40x40" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <div class="foot-nav">
+      <nav aria-label="Footer">
+        <ul class="foot-links"><li><a class="foot-home" href="/prg-test/" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></a></li><li><a href="/prg-test/news.html">News</a></li><li><a href="/prg-test/current-research/">Research</a></li><li><a href="/prg-test/publications/">Publications</a></li><li><a href="/prg-test/#people">People</a></li><li><a href="/prg-test/teaching.html">Teaching</a></li><li><a href="/prg-test/seminar/">Seminar</a></li><li><a href="/prg-test/open-positions/">Join Us</a></li></ul>
+      </nav>
+      <ul class="foot-icons">
+        <li><a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu" title="info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a></li><li><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li><li><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" title="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li><li><a href="https://x.com/prgumd" rel="noopener" aria-label="X" title="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li><li><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" title="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+        <li><a href="/prg-test/location/" aria-label="Find us on campus" title="Find us"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap foot-bar-in">
+      <p>© 2026 Perception and Robotics Group, <a href="https://umd.edu/" rel="noopener" target="_blank">University of Maryland</a></p>
+      <span class="foot-sep" aria-hidden="true">|</span>
+      <p class="foot-addr"><a href="/prg-test/location/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Iribe Center for Computer Science and Engineering, University of Maryland, College Park</a></p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></g></svg></a>
+<script src="/prg-test/assets/site.js?v=tpwxhz" defer></script>
+</body>
+</html>

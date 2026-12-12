@@ -1,0 +1,6 @@
+@article{mitrokhin2018event,
+title={Event-based Moving Object Detection and Tracking},
+author={Mitrokhin, Anton and Fermuller, Cornelia and Parameshwara, Chethan and Aloimonos, Yiannis},
+journal={arXiv preprint arXiv:1803.04523},
+year={2018}
+}

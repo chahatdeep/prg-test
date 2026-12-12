@@ -1,0 +1,1079 @@
+{
+ "/BetterFlow_files/PaperPoster.png": {
+  "src": "/_opt/BetterFlow_files/PaperPoster-1249.webp",
+  "srcset": "/_opt/BetterFlow_files/PaperPoster-480.webp 480w, /_opt/BetterFlow_files/PaperPoster-960.webp 960w, /_opt/BetterFlow_files/PaperPoster-1249.webp 1249w"
+ },
+ "/BetterFlow_files/teaser.jpg": {
+  "src": "/_opt/BetterFlow_files/teaser-1800.webp",
+  "srcset": "/_opt/BetterFlow_files/teaser-480.webp 480w, /_opt/BetterFlow_files/teaser-960.webp 960w, /_opt/BetterFlow_files/teaser-1800.webp 1800w"
+ },
+ "/EV-IMO_files/PaperPoster.png": {
+  "src": "/_opt/EV-IMO_files/PaperPoster-1249.webp",
+  "srcset": "/_opt/EV-IMO_files/PaperPoster-480.webp 480w, /_opt/EV-IMO_files/PaperPoster-960.webp 960w, /_opt/EV-IMO_files/PaperPoster-1249.webp 1249w"
+ },
+ "/EV-IMO_files/teaser.jpg": {
+  "src": "/_opt/EV-IMO_files/teaser-1740.webp",
+  "srcset": "/_opt/EV-IMO_files/teaser-480.webp 480w, /_opt/EV-IMO_files/teaser-960.webp 960w, /_opt/EV-IMO_files/teaser-1740.webp 1740w"
+ },
+ "/img/alumni/anton-mitrokhin.jpg": {
+  "src": "/_opt/img/alumni/anton-mitrokhin-300.webp"
+ },
+ "/img/alumni/ji-hui.jpg": {
+  "src": "/_opt/img/alumni/ji-hui-300.webp"
+ },
+ "/img/alumni/randal-nelson.jpg": {
+  "src": "/_opt/img/alumni/randal-nelson-300.webp"
+ },
+ "/img/banner/firstframe-jingxi-git.mp4": {
+  "poster": "/_opt/video/img/banner/firstframe-jingxi-git.webp",
+  "video": "/_opt/video/img/banner/firstframe-jingxi-git.mp4"
+ },
+ "/img/logo/gcp-logo.png": {
+  "src": "/_opt/img/logo/gcp-logo-320.webp"
+ },
+ "/img/logo/numpy-logo.png": {
+  "src": "/_opt/img/logo/numpy-logo-320.webp"
+ },
+ "/img/logo/opencv-logo.png": {
+  "src": "/_opt/img/logo/opencv-logo-320.webp"
+ },
+ "/img/logo/prg-white.png": {
+  "src": "/_opt/img/logo/prg-white-320.webp"
+ },
+ "/img/logo/robomaster.webp": {
+  "src": "/_opt/img/logo/robomaster-320.webp"
+ },
+ "/img/logo/ros.png": {
+  "src": "/_opt/img/logo/ros-320.webp"
+ },
+ "/img/logo/scikit-logo.png": {
+  "src": "/_opt/img/logo/scikit-logo-320.webp"
+ },
+ "/img/logo/tensorflow-logo.png": {
+  "src": "/_opt/img/logo/tensorflow-logo-320.webp"
+ },
+ "/img/logo/umd-logo-white.png": {
+  "src": "/_opt/img/logo/umd-logo-white-320.webp"
+ },
+ "/img/news/NeuroPAC.jpg": {
+  "src": "/_opt/img/news/NeuroPAC-1800.webp",
+  "srcset": "/_opt/img/news/NeuroPAC-480.webp 480w, /_opt/img/news/NeuroPAC-960.webp 960w, /_opt/img/news/NeuroPAC-1800.webp 1800w"
+ },
+ "/img/news/RoboBeeHive2.jpg": {
+  "src": "/_opt/img/news/RoboBeeHive2-1524.webp",
+  "srcset": "/_opt/img/news/RoboBeeHive2-480.webp 480w, /_opt/img/news/RoboBeeHive2-960.webp 960w, /_opt/img/news/RoboBeeHive2-1524.webp 1524w"
+ },
+ "/img/news/RoboBeeIEEESpectrum.png": {
+  "src": "/_opt/img/news/RoboBeeIEEESpectrum-647.webp",
+  "srcset": "/_opt/img/news/RoboBeeIEEESpectrum-480.webp 480w, /_opt/img/news/RoboBeeIEEESpectrum-647.webp 647w"
+ },
+ "/img/news/TTCDist Fast Distance Estimation From an Active Monocular Camera Using Time-to-Contact.png": {
+  "src": "/_opt/img/news/TTCDist-Fast-Distance-Estimation-From-an-Active-Monocular-Camera-Using-Time-to-Contact-1800.webp",
+  "srcset": "/_opt/img/news/TTCDist-Fast-Distance-Estimation-From-an-Active-Monocular-Camera-Using-Time-to-Contact-480.webp 480w, /_opt/img/news/TTCDist-Fast-Distance-Estimation-From-an-Active-Monocular-Camera-Using-Time-to-Contact-960.webp 960w, /_opt/img/news/TTCDist-Fast-Distance-Estimation-From-an-Active-Monocular-Camera-Using-Time-to-Contact-1800.webp 1800w"
+ },
+ "/img/news/VAIolin.jpg": {
+  "src": "/_opt/img/news/VAIolin-1024.webp",
+  "srcset": "/_opt/img/news/VAIolin-480.webp 480w, /_opt/img/news/VAIolin-960.webp 960w, /_opt/img/news/VAIolin-1024.webp 1024w"
+ },
+ "/img/news/umiacs_iros2026.jpg": {
+  "src": "/_opt/img/news/umiacs_iros2026-1000.webp",
+  "srcset": "/_opt/img/news/umiacs_iros2026-480.webp 480w, /_opt/img/news/umiacs_iros2026-960.webp 960w, /_opt/img/news/umiacs_iros2026-1000.webp 1000w"
+ },
+ "/img/publications/active-human-pose-estimation-via.jpg": {
+  "src": "/_opt/img/publications/active-human-pose-estimation-via-1000.webp",
+  "srcset": "/_opt/img/publications/active-human-pose-estimation-via-480.webp 480w, /_opt/img/publications/active-human-pose-estimation-via-960.webp 960w, /_opt/img/publications/active-human-pose-estimation-via-1000.webp 1000w"
+ },
+ "/img/publications/adversarial-game-theoretic-algorithm-for-dextero.jpg": {
+  "src": "/_opt/img/publications/adversarial-game-theoretic-algorithm-for-dextero-1000.webp",
+  "srcset": "/_opt/img/publications/adversarial-game-theoretic-algorithm-for-dextero-480.webp 480w, /_opt/img/publications/adversarial-game-theoretic-algorithm-for-dextero-960.webp 960w, /_opt/img/publications/adversarial-game-theoretic-algorithm-for-dextero-1000.webp 1000w"
+ },
+ "/img/publications/aimusicguru.jpg": {
+  "src": "/_opt/img/publications/aimusicguru-1097.webp",
+  "srcset": "/_opt/img/publications/aimusicguru-480.webp 480w, /_opt/img/publications/aimusicguru-960.webp 960w, /_opt/img/publications/aimusicguru-1097.webp 1097w"
+ },
+ "/img/publications/air-far.jpg": {
+  "src": "/_opt/img/publications/air-far-1000.webp",
+  "srcset": "/_opt/img/publications/air-far-480.webp 480w, /_opt/img/publications/air-far-960.webp 960w, /_opt/img/publications/air-far-1000.webp 1000w"
+ },
+ "/img/publications/brainhdc.jpg": {
+  "src": "/_opt/img/publications/brainhdc-1800.webp",
+  "srcset": "/_opt/img/publications/brainhdc-480.webp 480w, /_opt/img/publications/brainhdc-960.webp 960w, /_opt/img/publications/brainhdc-1800.webp 1800w"
+ },
+ "/img/publications/chestct.jpg": {
+  "src": "/_opt/img/publications/chestct-1800.webp",
+  "srcset": "/_opt/img/publications/chestct-480.webp 480w, /_opt/img/publications/chestct-960.webp 960w, /_opt/img/publications/chestct-1800.webp 1800w"
+ },
+ "/img/publications/cilantro.jpg": {
+  "src": "/_opt/img/publications/cilantro-1800.webp",
+  "srcset": "/_opt/img/publications/cilantro-480.webp 480w, /_opt/img/publications/cilantro-960.webp 960w, /_opt/img/publications/cilantro-1800.webp 1800w"
+ },
+ "/img/publications/codedvo.jpg": {
+  "src": "/_opt/img/publications/codedvo-588.webp",
+  "srcset": "/_opt/img/publications/codedvo-480.webp 480w, /_opt/img/publications/codedvo-588.webp 588w"
+ },
+ "/img/publications/comptac.jpg": {
+  "src": "/_opt/img/publications/comptac-961.webp",
+  "srcset": "/_opt/img/publications/comptac-480.webp 480w, /_opt/img/publications/comptac-960.webp 960w, /_opt/img/publications/comptac-961.webp 961w"
+ },
+ "/img/publications/considerations-for-minimizing-data-collection.jpg": {
+  "src": "/_opt/img/publications/considerations-for-minimizing-data-collection-644.webp",
+  "srcset": "/_opt/img/publications/considerations-for-minimizing-data-collection-480.webp 480w, /_opt/img/publications/considerations-for-minimizing-data-collection-644.webp 644w"
+ },
+ "/img/publications/controltac.jpg": {
+  "src": "/_opt/img/publications/controltac-1000.webp",
+  "srcset": "/_opt/img/publications/controltac-480.webp 480w, /_opt/img/publications/controltac-960.webp 960w, /_opt/img/publications/controltac-1000.webp 1000w"
+ },
+ "/img/publications/deepreadout.jpg": {
+  "src": "/_opt/img/publications/deepreadout-1363.webp",
+  "srcset": "/_opt/img/publications/deepreadout-480.webp 480w, /_opt/img/publications/deepreadout-960.webp 960w, /_opt/img/publications/deepreadout-1363.webp 1363w"
+ },
+ "/img/publications/detectingoysters.jpg": {
+  "src": "/_opt/img/publications/detectingoysters-1800.webp",
+  "srcset": "/_opt/img/publications/detectingoysters-480.webp 480w, /_opt/img/publications/detectingoysters-960.webp 960w, /_opt/img/publications/detectingoysters-1800.webp 1800w"
+ },
+ "/img/publications/diffposenet.jpg": {
+  "src": "/_opt/img/publications/diffposenet-1800.webp",
+  "srcset": "/_opt/img/publications/diffposenet-480.webp 480w, /_opt/img/publications/diffposenet-960.webp 960w, /_opt/img/publications/diffposenet-1800.webp 1800w"
+ },
+ "/img/publications/diving-deep-into-the-motion.jpg": {
+  "src": "/_opt/img/publications/diving-deep-into-the-motion-1000.webp",
+  "srcset": "/_opt/img/publications/diving-deep-into-the-motion-480.webp 480w, /_opt/img/publications/diving-deep-into-the-motion-960.webp 960w, /_opt/img/publications/diving-deep-into-the-motion-1000.webp 1000w"
+ },
+ "/img/publications/dream.jpg": {
+  "src": "/_opt/img/publications/dream-1000.webp",
+  "srcset": "/_opt/img/publications/dream-480.webp 480w, /_opt/img/publications/dream-960.webp 960w, /_opt/img/publications/dream-1000.webp 1000w"
+ },
+ "/img/publications/efficientfusion.jpg": {
+  "src": "/_opt/img/publications/efficientfusion-1800.webp",
+  "srcset": "/_opt/img/publications/efficientfusion-480.webp 480w, /_opt/img/publications/efficientfusion-960.webp 960w, /_opt/img/publications/efficientfusion-1800.webp 1800w"
+ },
+ "/img/publications/embodiment.jpg": {
+  "src": "/_opt/img/publications/embodiment-1000.webp",
+  "srcset": "/_opt/img/publications/embodiment-480.webp 480w, /_opt/img/publications/embodiment-960.webp 960w, /_opt/img/publications/embodiment-1000.webp 1000w"
+ },
+ "/img/publications/embodiswap-for-zero-shot-robot-imitation.jpg": {
+  "src": "/_opt/img/publications/embodiswap-for-zero-shot-robot-imitation-1000.webp",
+  "srcset": "/_opt/img/publications/embodiswap-for-zero-shot-robot-imitation-480.webp 480w, /_opt/img/publications/embodiswap-for-zero-shot-robot-imitation-960.webp 960w, /_opt/img/publications/embodiswap-for-zero-shot-robot-imitation-1000.webp 1000w"
+ },
+ "/img/publications/evenlycascaded.jpg": {
+  "src": "/_opt/img/publications/evenlycascaded-1197.webp",
+  "srcset": "/_opt/img/publications/evenlycascaded-480.webp 480w, /_opt/img/publications/evenlycascaded-960.webp 960w, /_opt/img/publications/evenlycascaded-1197.webp 1197w"
+ },
+ "/img/publications/evimo2.jpg": {
+  "src": "/_opt/img/publications/evimo2-1800.webp",
+  "srcset": "/_opt/img/publications/evimo2-480.webp 480w, /_opt/img/publications/evimo2-960.webp 960w, /_opt/img/publications/evimo2-1800.webp 1800w"
+ },
+ "/img/publications/feedbackalignment.jpg": {
+  "src": "/_opt/img/publications/feedbackalignment-1800.webp",
+  "srcset": "/_opt/img/publications/feedbackalignment-480.webp 480w, /_opt/img/publications/feedbackalignment-960.webp 960w, /_opt/img/publications/feedbackalignment-1800.webp 1800w"
+ },
+ "/img/publications/feel-force-enhanced-egocentric-learning-a.jpg": {
+  "src": "/_opt/img/publications/feel-force-enhanced-egocentric-learning-a-1000.webp",
+  "srcset": "/_opt/img/publications/feel-force-enhanced-egocentric-learning-a-480.webp 480w, /_opt/img/publications/feel-force-enhanced-egocentric-learning-a-960.webp 960w, /_opt/img/publications/feel-force-enhanced-egocentric-learning-a-1000.webp 1000w"
+ },
+ "/img/publications/feva.jpg": {
+  "src": "/_opt/img/publications/feva-1800.webp",
+  "srcset": "/_opt/img/publications/feva-480.webp 480w, /_opt/img/publications/feva-960.webp 960w, /_opt/img/publications/feva-1800.webp 1800w"
+ },
+ "/img/publications/first-frame-is-the-place.jpg": {
+  "src": "/_opt/img/publications/first-frame-is-the-place-1000.webp",
+  "srcset": "/_opt/img/publications/first-frame-is-the-place-480.webp 480w, /_opt/img/publications/first-frame-is-the-place-960.webp 960w, /_opt/img/publications/first-frame-is-the-place-1000.webp 1000w"
+ },
+ "/img/publications/forceband.jpg": {
+  "src": "/_opt/img/publications/forceband-1000.webp",
+  "srcset": "/_opt/img/publications/forceband-480.webp 480w, /_opt/img/publications/forceband-960.webp 960w, /_opt/img/publications/forceband-1000.webp 1000w"
+ },
+ "/img/publications/forecastingaction.jpg": {
+  "src": "/_opt/img/publications/forecastingaction-1800.webp",
+  "srcset": "/_opt/img/publications/forecastingaction-480.webp 480w, /_opt/img/publications/forecastingaction-960.webp 960w, /_opt/img/publications/forecastingaction-1800.webp 1800w"
+ },
+ "/img/publications/freechroma.jpg": {
+  "src": "/_opt/img/publications/freechroma-1000.webp",
+  "srcset": "/_opt/img/publications/freechroma-480.webp 480w, /_opt/img/publications/freechroma-960.webp 960w, /_opt/img/publications/freechroma-1000.webp 1000w"
+ },
+ "/img/publications/from-inpainting-to-layer-decomposition.jpg": {
+  "src": "/_opt/img/publications/from-inpainting-to-layer-decomposition-1000.webp",
+  "srcset": "/_opt/img/publications/from-inpainting-to-layer-decomposition-480.webp 480w, /_opt/img/publications/from-inpainting-to-layer-decomposition-960.webp 960w, /_opt/img/publications/from-inpainting-to-layer-decomposition-1000.webp 1000w"
+ },
+ "/img/publications/gradtac.jpg": {
+  "src": "/_opt/img/publications/gradtac-1412.webp",
+  "srcset": "/_opt/img/publications/gradtac-480.webp 480w, /_opt/img/publications/gradtac-960.webp 960w, /_opt/img/publications/gradtac-1412.webp 1412w"
+ },
+ "/img/publications/hdesigner.jpg": {
+  "src": "/_opt/img/publications/hdesigner-1000.webp",
+  "srcset": "/_opt/img/publications/hdesigner-480.webp 480w, /_opt/img/publications/hdesigner-960.webp 960w, /_opt/img/publications/hdesigner-1000.webp 1000w"
+ },
+ "/img/publications/hdglue.jpg": {
+  "src": "/_opt/img/publications/hdglue-1800.webp",
+  "srcset": "/_opt/img/publications/hdglue-480.webp 480w, /_opt/img/publications/hdglue-960.webp 960w, /_opt/img/publications/hdglue-1800.webp 1800w"
+ },
+ "/img/publications/hicl.jpg": {
+  "src": "/_opt/img/publications/hicl-1000.webp",
+  "srcset": "/_opt/img/publications/hicl-480.webp 480w, /_opt/img/publications/hicl-960.webp 960w, /_opt/img/publications/hicl-1000.webp 1000w"
+ },
+ "/img/publications/humanego.jpg": {
+  "src": "/_opt/img/publications/humanego-1000.webp",
+  "srcset": "/_opt/img/publications/humanego-480.webp 480w, /_opt/img/publications/humanego-960.webp 960w, /_opt/img/publications/humanego-1000.webp 1000w"
+ },
+ "/img/publications/hybridback.jpg": {
+  "src": "/_opt/img/publications/hybridback-1800.webp",
+  "srcset": "/_opt/img/publications/hybridback-480.webp 480w, /_opt/img/publications/hybridback-960.webp 960w, /_opt/img/publications/hybridback-1800.webp 1800w"
+ },
+ "/img/publications/hypereventsclassifier.png": {
+  "src": "/_opt/img/publications/hypereventsclassifier-1800.webp",
+  "srcset": "/_opt/img/publications/hypereventsclassifier-480.webp 480w, /_opt/img/publications/hypereventsclassifier-960.webp 960w, /_opt/img/publications/hypereventsclassifier-1800.webp 1800w"
+ },
+ "/img/publications/interactive-far.jpg": {
+  "src": "/_opt/img/publications/interactive-far-1000.webp",
+  "srcset": "/_opt/img/publications/interactive-far-480.webp 480w, /_opt/img/publications/interactive-far-960.webp 960w, /_opt/img/publications/interactive-far-1000.webp 1000w"
+ },
+ "/img/publications/jointdirect.jpg": {
+  "src": "/_opt/img/publications/jointdirect-1800.webp",
+  "srcset": "/_opt/img/publications/jointdirect-480.webp 480w, /_opt/img/publications/jointdirect-960.webp 960w, /_opt/img/publications/jointdirect-1800.webp 1800w"
+ },
+ "/img/publications/leap.jpg": {
+  "src": "/_opt/img/publications/leap-1000.webp",
+  "srcset": "/_opt/img/publications/leap-480.webp 480w, /_opt/img/publications/leap-960.webp 960w, /_opt/img/publications/leap-1000.webp 1000w"
+ },
+ "/img/publications/learningforaction.jpg": {
+  "src": "/_opt/img/publications/learningforaction-854.webp",
+  "srcset": "/_opt/img/publications/learningforaction-480.webp 480w, /_opt/img/publications/learningforaction-854.webp 854w"
+ },
+ "/img/publications/lifelongsemantics.jpg": {
+  "src": "/_opt/img/publications/lifelongsemantics-1800.webp",
+  "srcset": "/_opt/img/publications/lifelongsemantics-480.webp 480w, /_opt/img/publications/lifelongsemantics-960.webp 960w, /_opt/img/publications/lifelongsemantics-1800.webp 1800w"
+ },
+ "/img/publications/maelstrom-networks.jpg": {
+  "src": "/_opt/img/publications/maelstrom-networks-1000.webp",
+  "srcset": "/_opt/img/publications/maelstrom-networks-480.webp 480w, /_opt/img/publications/maelstrom-networks-960.webp 960w, /_opt/img/publications/maelstrom-networks-1000.webp 1000w"
+ },
+ "/img/publications/marvis.jpg": {
+  "src": "/_opt/img/publications/marvis-341.webp"
+ },
+ "/img/publications/metaconcepts.jpg": {
+  "src": "/_opt/img/publications/metaconcepts-1800.webp",
+  "srcset": "/_opt/img/publications/metaconcepts-480.webp 480w, /_opt/img/publications/metaconcepts-960.webp 960w, /_opt/img/publications/metaconcepts-1800.webp 1800w"
+ },
+ "/img/publications/microsaccade-inspired-event-camera-for-robotics.jpg": {
+  "src": "/_opt/img/publications/microsaccade-inspired-event-camera-for-robotics-1000.webp",
+  "srcset": "/_opt/img/publications/microsaccade-inspired-event-camera-for-robotics-480.webp 480w, /_opt/img/publications/microsaccade-inspired-event-camera-for-robotics-960.webp 960w, /_opt/img/publications/microsaccade-inspired-event-camera-for-robotics-1000.webp 1000w"
+ },
+ "/img/publications/monocular-reconstruction-of-neural-tactile.jpg": {
+  "src": "/_opt/img/publications/monocular-reconstruction-of-neural-tactile-1000.webp",
+  "srcset": "/_opt/img/publications/monocular-reconstruction-of-neural-tactile-480.webp 480w, /_opt/img/publications/monocular-reconstruction-of-neural-tactile-960.webp 960w, /_opt/img/publications/monocular-reconstruction-of-neural-tactile-1000.webp 1000w"
+ },
+ "/img/publications/moving-border-ownership-for-event-based.jpg": {
+  "src": "/_opt/img/publications/moving-border-ownership-for-event-based-1000.webp",
+  "srcset": "/_opt/img/publications/moving-border-ownership-for-event-based-480.webp 480w, /_opt/img/publications/moving-border-ownership-for-event-based-960.webp 960w, /_opt/img/publications/moving-border-ownership-for-event-based-1000.webp 1000w"
+ },
+ "/img/publications/natsgd.jpg": {
+  "src": "/_opt/img/publications/natsgd-1800.webp",
+  "srcset": "/_opt/img/publications/natsgd-480.webp 480w, /_opt/img/publications/natsgd-960.webp 960w, /_opt/img/publications/natsgd-1800.webp 1800w"
+ },
+ "/img/publications/navmoe.jpg": {
+  "src": "/_opt/img/publications/navmoe-1000.webp",
+  "srcset": "/_opt/img/publications/navmoe-480.webp 480w, /_opt/img/publications/navmoe-960.webp 960w, /_opt/img/publications/navmoe-1000.webp 1000w"
+ },
+ "/img/publications/networkdeconvolution.jpg": {
+  "src": "/_opt/img/publications/networkdeconvolution-1800.webp",
+  "srcset": "/_opt/img/publications/networkdeconvolution-480.webp 480w, /_opt/img/publications/networkdeconvolution-960.webp 960w, /_opt/img/publications/networkdeconvolution-1800.webp 1800w"
+ },
+ "/img/publications/neuroai-and-beyond.jpg": {
+  "src": "/_opt/img/publications/neuroai-and-beyond-1000.webp",
+  "srcset": "/_opt/img/publications/neuroai-and-beyond-480.webp 480w, /_opt/img/publications/neuroai-and-beyond-960.webp 960w, /_opt/img/publications/neuroai-and-beyond-1000.webp 1000w"
+ },
+ "/img/publications/object-pose-estimation-through-dexterous.jpg": {
+  "src": "/_opt/img/publications/object-pose-estimation-through-dexterous-1000.webp",
+  "srcset": "/_opt/img/publications/object-pose-estimation-through-dexterous-480.webp 480w, /_opt/img/publications/object-pose-estimation-through-dexterous-960.webp 960w, /_opt/img/publications/object-pose-estimation-through-dexterous-1000.webp 1000w"
+ },
+ "/img/publications/odometry-without-correspondence-from-inertially.jpg": {
+  "src": "/_opt/img/publications/odometry-without-correspondence-from-inertially-857.webp",
+  "srcset": "/_opt/img/publications/odometry-without-correspondence-from-inertially-480.webp 480w, /_opt/img/publications/odometry-without-correspondence-from-inertially-857.webp 857w"
+ },
+ "/img/publications/odyssee.jpg": {
+  "src": "/_opt/img/publications/odyssee-1000.webp",
+  "srcset": "/_opt/img/publications/odyssee-480.webp 480w, /_opt/img/publications/odyssee-960.webp 960w, /_opt/img/publications/odyssee-1000.webp 1000w"
+ },
+ "/img/publications/performance-assessment-of-feature-detection.jpg": {
+  "src": "/_opt/img/publications/performance-assessment-of-feature-detection-1000.webp",
+  "srcset": "/_opt/img/publications/performance-assessment-of-feature-detection-480.webp 480w, /_opt/img/publications/performance-assessment-of-feature-detection-960.webp 960w, /_opt/img/publications/performance-assessment-of-feature-detection-1000.webp 1000w"
+ },
+ "/img/publications/playpolicy.jpg": {
+  "src": "/_opt/img/publications/playpolicy-1000.webp",
+  "srcset": "/_opt/img/publications/playpolicy-480.webp 480w, /_opt/img/publications/playpolicy-960.webp 960w, /_opt/img/publications/playpolicy-1000.webp 1000w"
+ },
+ "/img/publications/polardepth.jpg": {
+  "src": "/_opt/img/publications/polardepth-1000.webp",
+  "srcset": "/_opt/img/publications/polardepth-480.webp 480w, /_opt/img/publications/polardepth-960.webp 960w, /_opt/img/publications/polardepth-1000.webp 1000w"
+ },
+ "/img/publications/prgflow.png": {
+  "src": "/_opt/img/publications/prgflow-1762.webp",
+  "srcset": "/_opt/img/publications/prgflow-480.webp 480w, /_opt/img/publications/prgflow-960.webp 960w, /_opt/img/publications/prgflow-1762.webp 1762w"
+ },
+ "/img/publications/repurposing-pre-trained-video-diffusion-models.jpg": {
+  "src": "/_opt/img/publications/repurposing-pre-trained-video-diffusion-models-1000.webp",
+  "srcset": "/_opt/img/publications/repurposing-pre-trained-video-diffusion-models-480.webp 480w, /_opt/img/publications/repurposing-pre-trained-video-diffusion-models-960.webp 960w, /_opt/img/publications/repurposing-pre-trained-video-diffusion-models-1000.webp 1000w"
+ },
+ "/img/publications/revisitingactive.jpg": {
+  "src": "/_opt/img/publications/revisitingactive-1800.webp",
+  "srcset": "/_opt/img/publications/revisitingactive-480.webp 480w, /_opt/img/publications/revisitingactive-960.webp 960w, /_opt/img/publications/revisitingactive-1800.webp 1800w"
+ },
+ "/img/publications/riddle.jpg": {
+  "src": "/_opt/img/publications/riddle-1800.webp",
+  "srcset": "/_opt/img/publications/riddle-480.webp 480w, /_opt/img/publications/riddle-960.webp 960w, /_opt/img/publications/riddle-1800.webp 1800w"
+ },
+ "/img/publications/ringnav.jpg": {
+  "src": "/_opt/img/publications/ringnav-1000.webp",
+  "srcset": "/_opt/img/publications/ringnav-480.webp 480w, /_opt/img/publications/ringnav-960.webp 960w, /_opt/img/publications/ringnav-1000.webp 1000w"
+ },
+ "/img/publications/robusttrackingquad.jpg": {
+  "src": "/_opt/img/publications/robusttrackingquad-1800.webp",
+  "srcset": "/_opt/img/publications/robusttrackingquad-480.webp 480w, /_opt/img/publications/robusttrackingquad-960.webp 960w, /_opt/img/publications/robusttrackingquad-1800.webp 1800w"
+ },
+ "/img/publications/seadronesim.jpg": {
+  "src": "/_opt/img/publications/seadronesim-1000.webp",
+  "srcset": "/_opt/img/publications/seadronesim-480.webp 480w, /_opt/img/publications/seadronesim-960.webp 960w, /_opt/img/publications/seadronesim-1000.webp 1000w"
+ },
+ "/img/publications/similaritylearningresovoir.jpg": {
+  "src": "/_opt/img/publications/similaritylearningresovoir-1493.webp",
+  "srcset": "/_opt/img/publications/similaritylearningresovoir-480.webp 480w, /_opt/img/publications/similaritylearningresovoir-960.webp 960w, /_opt/img/publications/similaritylearningresovoir-1493.webp 1493w"
+ },
+ "/img/publications/single-step-latent-diffusion-for-underwater.jpg": {
+  "src": "/_opt/img/publications/single-step-latent-diffusion-for-underwater-1000.webp",
+  "srcset": "/_opt/img/publications/single-step-latent-diffusion-for-underwater-480.webp 480w, /_opt/img/publications/single-step-latent-diffusion-for-underwater-960.webp 960w, /_opt/img/publications/single-step-latent-diffusion-for-underwater-1000.webp 1000w"
+ },
+ "/img/publications/specific-language-process-or-repurposed.jpg": {
+  "src": "/_opt/img/publications/specific-language-process-or-repurposed-1000.webp",
+  "srcset": "/_opt/img/publications/specific-language-process-or-repurposed-480.webp 480w, /_opt/img/publications/specific-language-process-or-repurposed-960.webp 960w, /_opt/img/publications/specific-language-process-or-repurposed-1000.webp 1000w"
+ },
+ "/img/publications/symbolicrep.jpg": {
+  "src": "/_opt/img/publications/symbolicrep-1800.webp",
+  "srcset": "/_opt/img/publications/symbolicrep-480.webp 480w, /_opt/img/publications/symbolicrep-960.webp 960w, /_opt/img/publications/symbolicrep-1800.webp 1800w"
+ },
+ "/img/publications/symmetry.jpg": {
+  "src": "/_opt/img/publications/symmetry-1800.webp",
+  "srcset": "/_opt/img/publications/symmetry-480.webp 480w, /_opt/img/publications/symmetry-960.webp 960w, /_opt/img/publications/symmetry-1800.webp 1800w"
+ },
+ "/img/publications/temporalcodingstdp.jpg": {
+  "src": "/_opt/img/publications/temporalcodingstdp-1800.webp",
+  "srcset": "/_opt/img/publications/temporalcodingstdp-480.webp 480w, /_opt/img/publications/temporalcodingstdp-960.webp 960w, /_opt/img/publications/temporalcodingstdp-1800.webp 1800w"
+ },
+ "/img/publications/timerewind.jpg": {
+  "src": "/_opt/img/publications/timerewind-1000.webp",
+  "srcset": "/_opt/img/publications/timerewind-480.webp 480w, /_opt/img/publications/timerewind-960.webp 960w, /_opt/img/publications/timerewind-1000.webp 1000w"
+ },
+ "/img/publications/topologyaware.jpg": {
+  "src": "/_opt/img/publications/topologyaware-1800.webp",
+  "srcset": "/_opt/img/publications/topologyaware-480.webp 480w, /_opt/img/publications/topologyaware-960.webp 960w, /_opt/img/publications/topologyaware-1800.webp 1800w"
+ },
+ "/img/publications/viewactive.jpg": {
+  "src": "/_opt/img/publications/viewactive-1000.webp",
+  "srcset": "/_opt/img/publications/viewactive-480.webp 480w, /_opt/img/publications/viewactive-960.webp 960w, /_opt/img/publications/viewactive-1000.webp 1000w"
+ },
+ "/img/publications/visionaction.jpg": {
+  "src": "/_opt/img/publications/visionaction-1800.webp",
+  "srcset": "/_opt/img/publications/visionaction-480.webp 480w, /_opt/img/publications/visionaction-960.webp 960w, /_opt/img/publications/visionaction-1800.webp 1800w"
+ },
+ "/img/publications/visualgoals.jpg": {
+  "src": "/_opt/img/publications/visualgoals-1800.webp",
+  "srcset": "/_opt/img/publications/visualgoals-480.webp 480w, /_opt/img/publications/visualgoals-960.webp 960w, /_opt/img/publications/visualgoals-1800.webp 1800w"
+ },
+ "/img/publications/watergen.jpg": {
+  "src": "/_opt/img/publications/watergen-1000.webp",
+  "srcset": "/_opt/img/publications/watergen-480.webp 480w, /_opt/img/publications/watergen-960.webp 960w, /_opt/img/publications/watergen-1000.webp 1000w"
+ },
+ "/img/publications/whale-detection-enhancement-through-synthetic.jpg": {
+  "src": "/_opt/img/publications/whale-detection-enhancement-through-synthetic-1000.webp",
+  "srcset": "/_opt/img/publications/whale-detection-enhancement-through-synthetic-480.webp 480w, /_opt/img/publications/whale-detection-enhancement-through-synthetic-960.webp 960w, /_opt/img/publications/whale-detection-enhancement-through-synthetic-1000.webp 1000w"
+ },
+ "/img/publications/worldlatent.jpg": {
+  "src": "/_opt/img/publications/worldlatent-1000.webp",
+  "srcset": "/_opt/img/publications/worldlatent-480.webp 480w, /_opt/img/publications/worldlatent-960.webp 960w, /_opt/img/publications/worldlatent-1000.webp 1000w"
+ },
+ "/img/research/LightNet.png": {
+  "src": "/_opt/img/research/LightNet-264.webp"
+ },
+ "/img/research/affordance.png": {
+  "src": "/_opt/img/research/affordance-414.webp"
+ },
+ "/img/research/allrobots.png": {
+  "src": "/_opt/img/research/allrobots-1800.webp",
+  "srcset": "/_opt/img/research/allrobots-480.webp 480w, /_opt/img/research/allrobots-960.webp 960w, /_opt/img/research/allrobots-1800.webp 1800w"
+ },
+ "/img/research/brain-to-network.mp4": {
+  "poster": "/_opt/video/img/research/brain-to-network.webp",
+  "video": "/_opt/video/img/research/brain-to-network.mp4"
+ },
+ "/img/research/deep-learning.jpeg": {
+  "src": "/_opt/img/research/deep-learning-1800.webp",
+  "srcset": "/_opt/img/research/deep-learning-480.webp 480w, /_opt/img/research/deep-learning-960.webp 960w, /_opt/img/research/deep-learning-1800.webp 1800w"
+ },
+ "/img/research/event-based-crop.gif": {
+  "src": "/_opt/img/research/event-based-crop-449.webp",
+  "avif": "/_opt/img/research/event-based-crop-449.avif"
+ },
+ "/img/research/event-vision.mp4": {
+  "poster": "/_opt/video/img/research/event-vision.webp",
+  "video": "/_opt/video/img/research/event-vision.mp4"
+ },
+ "/img/research/gap-flight.mp4": {
+  "poster": "/_opt/video/img/research/gap-flight.webp"
+ },
+ "/img/research/human-video.mp4": {
+  "poster": "/_opt/video/img/research/human-video.webp",
+  "video": "/_opt/video/img/research/human-video.mp4"
+ },
+ "/img/research/language-to-action.mp4": {
+  "poster": "/_opt/video/img/research/language-to-action.webp",
+  "video": "/_opt/video/img/research/language-to-action.mp4"
+ },
+ "/img/research/language.jpg": {
+  "src": "/_opt/img/research/language-955.webp",
+  "srcset": "/_opt/img/research/language-480.webp 480w, /_opt/img/research/language-955.webp 955w"
+ },
+ "/img/research/reference-to-video.mp4": {
+  "poster": "/_opt/video/img/research/reference-to-video.webp",
+  "video": "/_opt/video/img/research/reference-to-video.mp4"
+ },
+ "/img/research/seg.gif": {
+  "src": "/_opt/img/research/seg-960.webp"
+ },
+ "/img/research/spiking.gif": {
+  "src": "/_opt/img/research/spiking-640.webp"
+ },
+ "/img/research/underwater-robot.jpg": {
+  "src": "/_opt/img/research/underwater-robot-742.webp",
+  "srcset": "/_opt/img/research/underwater-robot-480.webp 480w, /_opt/img/research/underwater-robot-742.webp 742w"
+ },
+ "/img/seminar/GuoyuLu.png": {
+  "src": "/_opt/img/seminar/GuoyuLu-422.webp"
+ },
+ "/img/seminar/Ji_Zhang.jpg": {
+  "src": "/_opt/img/seminar/Ji_Zhang-1000.webp",
+  "srcset": "/_opt/img/seminar/Ji_Zhang-480.webp 480w, /_opt/img/seminar/Ji_Zhang-960.webp 960w, /_opt/img/seminar/Ji_Zhang-1000.webp 1000w"
+ },
+ "/img/seminar/carlone.png": {
+  "src": "/_opt/img/seminar/carlone-548.webp",
+  "srcset": "/_opt/img/seminar/carlone-480.webp 480w, /_opt/img/seminar/carlone-548.webp 548w"
+ },
+ "/img/seminar/chance.png": {
+  "src": "/_opt/img/seminar/chance-200.webp"
+ },
+ "/img/seminar/decroon.jpg": {
+  "src": "/_opt/img/seminar/decroon-628.webp",
+  "srcset": "/_opt/img/seminar/decroon-480.webp 480w, /_opt/img/seminar/decroon-628.webp 628w"
+ },
+ "/img/seminar/fisher.png": {
+  "src": "/_opt/img/seminar/fisher-504.webp",
+  "srcset": "/_opt/img/seminar/fisher-480.webp 480w, /_opt/img/seminar/fisher-504.webp 504w"
+ },
+ "/img/seminar/frendred.jpg": {
+  "src": "/_opt/img/seminar/frendred-1800.webp",
+  "srcset": "/_opt/img/seminar/frendred-480.webp 480w, /_opt/img/seminar/frendred-960.webp 960w, /_opt/img/seminar/frendred-1800.webp 1800w"
+ },
+ "/img/seminar/furlong.png": {
+  "src": "/_opt/img/seminar/furlong-335.webp"
+ },
+ "/img/seminar/gallego.png": {
+  "src": "/_opt/img/seminar/gallego-269.webp"
+ },
+ "/img/seminar/giuseppe.jpg": {
+  "src": "/_opt/img/seminar/giuseppe-285.webp"
+ },
+ "/img/seminar/kovac2.png": {
+  "src": "/_opt/img/seminar/kovac2-426.webp"
+ },
+ "/img/seminar/nuovo.png": {
+  "src": "/_opt/img/seminar/nuovo-329.webp"
+ },
+ "/img/seminar/paley.jpg": {
+  "src": "/_opt/img/seminar/paley-422.webp"
+ },
+ "/img/seminar/pratap.jpg": {
+  "src": "/_opt/img/seminar/pratap-1497.webp",
+  "srcset": "/_opt/img/seminar/pratap-480.webp 480w, /_opt/img/seminar/pratap-960.webp 960w, /_opt/img/seminar/pratap-1497.webp 1497w"
+ },
+ "/img/seminar/rekleitis.jpg": {
+  "src": "/_opt/img/seminar/rekleitis-255.webp"
+ },
+ "/img/seminar/scaramuzza.jpg": {
+  "src": "/_opt/img/seminar/scaramuzza-499.webp",
+  "srcset": "/_opt/img/seminar/scaramuzza-480.webp 480w, /_opt/img/seminar/scaramuzza-499.webp 499w"
+ },
+ "/img/seminar/taeyounglee.jpg": {
+  "src": "/_opt/img/seminar/taeyounglee-407.webp"
+ },
+ "/img/seminar/tg_hawaii.jpg": {
+  "src": "/_opt/img/seminar/tg_hawaii-400.webp"
+ },
+ "/img/seminar/tobi_delbruck.jpeg": {
+  "src": "/_opt/img/seminar/tobi_delbruck-752.webp",
+  "srcset": "/_opt/img/seminar/tobi_delbruck-480.webp 480w, /_opt/img/seminar/tobi_delbruck-752.webp 752w"
+ },
+ "/img/seminar/yezhou.png": {
+  "src": "/_opt/img/seminar/yezhou-600.webp",
+  "srcset": "/_opt/img/seminar/yezhou-480.webp 480w, /_opt/img/seminar/yezhou-600.webp 600w"
+ },
+ "/img/slider/EVDodge.gif": {
+  "src": "/_opt/img/slider/EVDodge-600.webp",
+  "avif": "/_opt/img/slider/EVDodge-600.avif"
+ },
+ "/img/slider/GapFlyt.gif": {
+  "src": "/_opt/img/slider/GapFlyt-600.webp",
+  "avif": "/_opt/img/slider/GapFlyt-600.avif"
+ },
+ "/img/slider/symseg.gif": {
+  "src": "/_opt/img/slider/symseg-960.webp"
+ },
+ "/img/sponsers/darpa.png": {
+  "src": "/_opt/img/sponsers/darpa-480.webp"
+ },
+ "/img/sponsers/google.png": {
+  "src": "/_opt/img/sponsers/google-480.webp"
+ },
+ "/img/sponsers/honda.png": {
+  "src": "/_opt/img/sponsers/honda-480.webp"
+ },
+ "/img/sponsers/intel.png": {
+  "src": "/_opt/img/sponsers/intel-480.webp"
+ },
+ "/img/sponsers/northrop.png": {
+  "src": "/_opt/img/sponsers/northrop-480.webp"
+ },
+ "/img/sponsers/nsf.PNG": {
+  "src": "/_opt/img/sponsers/nsf-480.webp"
+ },
+ "/img/sponsers/nvidia.png": {
+  "src": "/_opt/img/sponsers/nvidia-480.webp"
+ },
+ "/img/sponsers/qualcomm.png": {
+  "src": "/_opt/img/sponsers/qualcomm-480.webp"
+ },
+ "/img/sponsers/samsung.png": {
+  "src": "/_opt/img/sponsers/samsung-480.webp"
+ },
+ "/img/team/Amir.jpg": {
+  "src": "/_opt/img/team/Amir-480.webp"
+ },
+ "/img/team/Angelos.jpg": {
+  "src": "/_opt/img/team/Angelos-480.webp"
+ },
+ "/img/team/C.jpg": {
+  "src": "/_opt/img/team/C-480.webp"
+ },
+ "/img/team/Hirad.jpg": {
+  "src": "/_opt/img/team/Hirad-480.webp"
+ },
+ "/img/team/Ishan.jpg": {
+  "src": "/_opt/img/team/Ishan-480.webp"
+ },
+ "/img/team/Jiayi.jpg": {
+  "src": "/_opt/img/team/Jiayi-296.webp"
+ },
+ "/img/team/Leo.png": {
+  "src": "/_opt/img/team/Leo-480.webp"
+ },
+ "/img/team/Seong Jong.jpg": {
+  "src": "/_opt/img/team/Seong-Jong-480.webp"
+ },
+ "/img/team/Seong.jpg": {
+  "src": "/_opt/img/team/Seong-480.webp"
+ },
+ "/img/team/Yianni.jpg": {
+  "src": "/_opt/img/team/Yianni-480.webp"
+ },
+ "/img/team/akhil.jpeg": {
+  "src": "/_opt/img/team/akhil-480.webp"
+ },
+ "/img/team/aryan_tajne.png": {
+  "src": "/_opt/img/team/aryan_tajne-480.webp"
+ },
+ "/img/team/botao.jpg": {
+  "src": "/_opt/img/team/botao-480.webp"
+ },
+ "/img/team/chahat.jpg": {
+  "src": "/_opt/img/team/chahat-480.webp"
+ },
+ "/img/team/chahat4.jpg": {
+  "src": "/_opt/img/team/chahat4-480.webp"
+ },
+ "/img/team/chethan.png": {
+  "src": "/_opt/img/team/chethan-324.webp"
+ },
+ "/img/team/cornelia.jpg": {
+  "src": "/_opt/img/team/cornelia-220.webp"
+ },
+ "/img/team/donghwa.jpg": {
+  "src": "/_opt/img/team/donghwa-480.webp"
+ },
+ "/img/team/eadom.png": {
+  "src": "/_opt/img/team/eadom-347.webp"
+ },
+ "/img/team/jack.png": {
+  "src": "/_opt/img/team/jack-332.webp"
+ },
+ "/img/team/jacobsen.jpg": {
+  "src": "/_opt/img/team/jacobsen-480.webp"
+ },
+ "/img/team/jay_rana.png": {
+  "src": "/_opt/img/team/jay_rana-480.webp"
+ },
+ "/img/team/jingxi.jpg": {
+  "src": "/_opt/img/team/jingxi-651.webp",
+  "avif": "/_opt/img/team/jingxi-651.avif"
+ },
+ "/img/team/jingxi2.jpg": {
+  "src": "/_opt/img/team/jingxi2-480.webp"
+ },
+ "/img/team/kanishka.jpg": {
+  "src": "/_opt/img/team/kanishka-480.webp"
+ },
+ "/img/team/kushal.png": {
+  "src": "/_opt/img/team/kushal-480.webp"
+ },
+ "/img/team/levi.jpg": {
+  "src": "/_opt/img/team/levi-480.webp"
+ },
+ "/img/team/naitri.jpeg": {
+  "src": "/_opt/img/team/naitri-480.webp"
+ },
+ "/img/team/pavancropped.jpg": {
+  "src": "/_opt/img/team/pavancropped-480.webp"
+ },
+ "/img/team/sakshi.jpeg": {
+  "src": "/_opt/img/team/sakshi-480.webp"
+ },
+ "/img/team/stephan.png": {
+  "src": "/_opt/img/team/stephan-480.webp"
+ },
+ "/img/team/xiaomin.jpeg": {
+  "src": "/_opt/img/team/xiaomin-480.webp"
+ },
+ "/img/team/xijun.jpg": {
+  "src": "/_opt/img/team/xijun-480.webp"
+ },
+ "/img/team/yiannis.jpg": {
+  "src": "/_opt/img/team/yiannis-220.webp"
+ },
+ "/img/team/yiqian.jpg": {
+  "src": "/_opt/img/team/yiqian-480.webp"
+ },
+ "/img/team/yiran.JPG": {
+  "src": "/_opt/img/team/yiran-480.webp"
+ },
+ "/research/0-MMS_files/Banner.png": {
+  "src": "/_opt/research/0-MMS_files/Banner-1020.webp",
+  "srcset": "/_opt/research/0-MMS_files/Banner-480.webp 480w, /_opt/research/0-MMS_files/Banner-960.webp 960w, /_opt/research/0-MMS_files/Banner-1020.webp 1020w"
+ },
+ "/research/0-MMS_files/paper_thumb.png": {
+  "src": "/_opt/research/0-MMS_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/0-MMS_files/paper_thumb-480.webp 480w, /_opt/research/0-MMS_files/paper_thumb-960.webp 960w, /_opt/research/0-MMS_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/AMC_files/FigureAlgorithm.jpg": {
+  "src": "/_opt/research/AMC_files/FigureAlgorithm-1800.webp",
+  "srcset": "/_opt/research/AMC_files/FigureAlgorithm-480.webp 480w, /_opt/research/AMC_files/FigureAlgorithm-960.webp 960w, /_opt/research/AMC_files/FigureAlgorithm-1800.webp 1800w"
+ },
+ "/research/AMC_files/Movie 1 UD.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-1-UD.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-1-UD.mp4"
+ },
+ "/research/AMC_files/Movie 10 Hand.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-10-Hand.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-10-Hand.mp4"
+ },
+ "/research/AMC_files/Movie 11 Hall.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-11-Hall.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-11-Hall.mp4"
+ },
+ "/research/AMC_files/Movie 12 Stairs.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-12-Stairs.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-12-Stairs.mp4"
+ },
+ "/research/AMC_files/Movie 13 Atrium1.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-13-Atrium1.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-13-Atrium1.mp4"
+ },
+ "/research/AMC_files/Movie 14 Atrium2.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-14-Atrium2.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-14-Atrium2.mp4"
+ },
+ "/research/AMC_files/Movie 15 Lab.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-15-Lab.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-15-Lab.mp4"
+ },
+ "/research/AMC_files/Movie 2 LR.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-2-LR.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-2-LR.mp4"
+ },
+ "/research/AMC_files/Movie 3 FB.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-3-FB.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-3-FB.mp4"
+ },
+ "/research/AMC_files/Movie 4 Yaw.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-4-Yaw.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-4-Yaw.mp4"
+ },
+ "/research/AMC_files/Movie 5 Circle1.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-5-Circle1.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-5-Circle1.mp4"
+ },
+ "/research/AMC_files/Movie 6 Circle2.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-6-Circle2.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-6-Circle2.mp4"
+ },
+ "/research/AMC_files/Movie 7 FF1.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-7-FF1.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-7-FF1.mp4"
+ },
+ "/research/AMC_files/Movie 8 FF2.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-8-FF2.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-8-FF2.mp4"
+ },
+ "/research/AMC_files/Movie 9 FF3.mp4": {
+  "poster": "/_opt/video/research/AMC_files/Movie-9-FF3.webp",
+  "video": "/_opt/video/research/AMC_files/Movie-9-FF3.mp4"
+ },
+ "/research/AcTExplore_files/overview.gif": {
+  "src": "/_opt/research/AcTExplore_files/overview-833.webp",
+  "avif": "/_opt/research/AcTExplore_files/overview-833.avif"
+ },
+ "/research/AcTExplore_files/real_drill.gif": {
+  "src": "/_opt/research/AcTExplore_files/real_drill-960.webp",
+  "avif": "/_opt/research/AcTExplore_files/real_drill-960.avif"
+ },
+ "/research/AcTExplore_files/reconstruction.gif": {
+  "src": "/_opt/research/AcTExplore_files/reconstruction-960.webp",
+  "avif": "/_opt/research/AcTExplore_files/reconstruction-960.avif"
+ },
+ "/research/AcTExplore_files/thumbnail.png": {
+  "src": "/_opt/research/AcTExplore_files/thumbnail-1800.webp",
+  "srcset": "/_opt/research/AcTExplore_files/thumbnail-480.webp 480w, /_opt/research/AcTExplore_files/thumbnail-960.webp 960w, /_opt/research/AcTExplore_files/thumbnail-1800.webp 1800w"
+ },
+ "/research/CodedVO_files/static/images/Banner.png": {
+  "src": "/_opt/research/CodedVO_files/static/images/Banner-1280.webp",
+  "srcset": "/_opt/research/CodedVO_files/static/images/Banner-480.webp 480w, /_opt/research/CodedVO_files/static/images/Banner-960.webp 960w, /_opt/research/CodedVO_files/static/images/Banner-1280.webp 1280w"
+ },
+ "/research/CodedVO_files/static/images/ate_result.gif": {
+  "src": "/_opt/research/CodedVO_files/static/images/ate_result-600.webp",
+  "avif": "/_opt/research/CodedVO_files/static/images/ate_result-600.avif"
+ },
+ "/research/CodedVO_files/static/images/working_animation.gif": {
+  "src": "/_opt/research/CodedVO_files/static/images/working_animation-600.webp",
+  "avif": "/_opt/research/CodedVO_files/static/images/working_animation-600.avif"
+ },
+ "/research/Context_files/Figure_3_5.png": {
+  "src": "/_opt/research/Context_files/Figure_3_5-1800.webp",
+  "srcset": "/_opt/research/Context_files/Figure_3_5-480.webp 480w, /_opt/research/Context_files/Figure_3_5-960.webp 960w, /_opt/research/Context_files/Figure_3_5-1800.webp 1800w"
+ },
+ "/research/Context_files/Methods_1_5.png": {
+  "src": "/_opt/research/Context_files/Methods_1_5-1642.webp",
+  "srcset": "/_opt/research/Context_files/Methods_1_5-480.webp 480w, /_opt/research/Context_files/Methods_1_5-960.webp 960w, /_opt/research/Context_files/Methods_1_5-1642.webp 1642w"
+ },
+ "/research/DiffPoseNet_files/paper_thumb.png": {
+  "src": "/_opt/research/DiffPoseNet_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/DiffPoseNet_files/paper_thumb-480.webp 480w, /_opt/research/DiffPoseNet_files/paper_thumb-960.webp 960w, /_opt/research/DiffPoseNet_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/ECN_files/PaperPoster.png": {
+  "src": "/_opt/research/ECN_files/PaperPoster-1682.webp",
+  "srcset": "/_opt/research/ECN_files/PaperPoster-480.webp 480w, /_opt/research/ECN_files/PaperPoster-960.webp 960w, /_opt/research/ECN_files/PaperPoster-1682.webp 1682w"
+ },
+ "/research/ECN_files/teaser_3.jpg": {
+  "src": "/_opt/research/ECN_files/teaser_3-1670.webp",
+  "srcset": "/_opt/research/ECN_files/teaser_3-480.webp 480w, /_opt/research/ECN_files/teaser_3-960.webp 960w, /_opt/research/ECN_files/teaser_3-1670.webp 1670w"
+ },
+ "/research/ESTac_files/KeyInsertion.png": {
+  "src": "/_opt/research/ESTac_files/KeyInsertion-1800.webp",
+  "srcset": "/_opt/research/ESTac_files/KeyInsertion-480.webp 480w, /_opt/research/ESTac_files/KeyInsertion-960.webp 960w, /_opt/research/ESTac_files/KeyInsertion-1800.webp 1800w"
+ },
+ "/research/ESTac_files/paper_thumb.png": {
+  "src": "/_opt/research/ESTac_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/ESTac_files/paper_thumb-480.webp 480w, /_opt/research/ESTac_files/paper_thumb-960.webp 960w, /_opt/research/ESTac_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/EV-3DSeg_files/PaperPoster.png": {
+  "src": "/_opt/research/EV-3DSeg_files/PaperPoster-1800.webp",
+  "srcset": "/_opt/research/EV-3DSeg_files/PaperPoster-480.webp 480w, /_opt/research/EV-3DSeg_files/PaperPoster-960.webp 960w, /_opt/research/EV-3DSeg_files/PaperPoster-1800.webp 1800w"
+ },
+ "/research/EV-3DSeg_files/teaser.jpg": {
+  "src": "/_opt/research/EV-3DSeg_files/teaser-1800.webp",
+  "srcset": "/_opt/research/EV-3DSeg_files/teaser-480.webp 480w, /_opt/research/EV-3DSeg_files/teaser-960.webp 960w, /_opt/research/EV-3DSeg_files/teaser-1800.webp 1800w"
+ },
+ "/research/EVDodge_files/paper_thumb.png": {
+  "src": "/_opt/research/EVDodge_files/paper_thumb-1800.webp",
+  "srcset": "/_opt/research/EVDodge_files/paper_thumb-480.webp 480w, /_opt/research/EVDodge_files/paper_thumb-960.webp 960w, /_opt/research/EVDodge_files/paper_thumb-1800.webp 1800w"
+ },
+ "/research/EVDodge_files/teaser.png": {
+  "src": "/_opt/research/EVDodge_files/teaser-1800.webp",
+  "srcset": "/_opt/research/EVDodge_files/teaser-480.webp 480w, /_opt/research/EVDodge_files/teaser-960.webp 960w, /_opt/research/EVDodge_files/teaser-1800.webp 1800w"
+ },
+ "/research/EVPropNet_files/Banner.jpg": {
+  "src": "/_opt/research/EVPropNet_files/Banner-1800.webp",
+  "srcset": "/_opt/research/EVPropNet_files/Banner-480.webp 480w, /_opt/research/EVPropNet_files/Banner-960.webp 960w, /_opt/research/EVPropNet_files/Banner-1800.webp 1800w"
+ },
+ "/research/EVPropNet_files/paper_thumb.png": {
+  "src": "/_opt/research/EVPropNet_files/paper_thumb-1800.webp",
+  "srcset": "/_opt/research/EVPropNet_files/paper_thumb-480.webp 480w, /_opt/research/EVPropNet_files/paper_thumb-960.webp 960w, /_opt/research/EVPropNet_files/paper_thumb-1800.webp 1800w"
+ },
+ "/research/EVR_files/Clear_Jump.jpg": {
+  "src": "/_opt/research/EVR_files/Clear_Jump-1800.webp",
+  "srcset": "/_opt/research/EVR_files/Clear_Jump-480.webp 480w, /_opt/research/EVR_files/Clear_Jump-960.webp 960w, /_opt/research/EVR_files/Clear_Jump-1800.webp 1800w"
+ },
+ "/research/FeedbackMVF_files/Fig_1.png": {
+  "src": "/_opt/research/FeedbackMVF_files/Fig_1-1800.webp",
+  "srcset": "/_opt/research/FeedbackMVF_files/Fig_1-480.webp 480w, /_opt/research/FeedbackMVF_files/Fig_1-960.webp 960w, /_opt/research/FeedbackMVF_files/Fig_1-1800.webp 1800w"
+ },
+ "/research/FeedbackMVF_files/Fig_2_3.png": {
+  "src": "/_opt/research/FeedbackMVF_files/Fig_2_3-1800.webp",
+  "srcset": "/_opt/research/FeedbackMVF_files/Fig_2_3-480.webp 480w, /_opt/research/FeedbackMVF_files/Fig_2_3-960.webp 960w, /_opt/research/FeedbackMVF_files/Fig_2_3-1800.webp 1800w"
+ },
+ "/research/FeedbackMVF_files/Fig_5.png": {
+  "src": "/_opt/research/FeedbackMVF_files/Fig_5-1800.webp",
+  "srcset": "/_opt/research/FeedbackMVF_files/Fig_5-480.webp 480w, /_opt/research/FeedbackMVF_files/Fig_5-960.webp 960w, /_opt/research/FeedbackMVF_files/Fig_5-1800.webp 1800w"
+ },
+ "/research/FeedbackMVF_files/paper_thumb.png": {
+  "src": "/_opt/research/FeedbackMVF_files/paper_thumb-899.webp",
+  "srcset": "/_opt/research/FeedbackMVF_files/paper_thumb-480.webp 480w, /_opt/research/FeedbackMVF_files/paper_thumb-899.webp 899w"
+ },
+ "/research/FeelAnyForce_files/calibration.webm": {
+  "poster": "/_opt/video/research/FeelAnyForce_files/calibration.webp",
+  "video": "/_opt/video/research/FeelAnyForce_files/calibration.mp4"
+ },
+ "/research/FeelAnyForce_files/dataset_collection.webm": {
+  "poster": "/_opt/video/research/FeelAnyForce_files/dataset_collection.webp",
+  "video": "/_opt/video/research/FeelAnyForce_files/dataset_collection.mp4"
+ },
+ "/research/FeelAnyForce_files/force_distribution.png": {
+  "src": "/_opt/research/FeelAnyForce_files/force_distribution-1800.webp",
+  "srcset": "/_opt/research/FeelAnyForce_files/force_distribution-480.webp 480w, /_opt/research/FeelAnyForce_files/force_distribution-960.webp 960w, /_opt/research/FeelAnyForce_files/force_distribution-1800.webp 1800w"
+ },
+ "/research/FeelAnyForce_files/fruits.gif": {
+  "src": "/_opt/research/FeelAnyForce_files/fruits-960.webp",
+  "avif": "/_opt/research/FeelAnyForce_files/fruits-960.avif"
+ },
+ "/research/FeelAnyForce_files/paper_thumbnail.jpg": {
+  "src": "/_opt/research/FeelAnyForce_files/paper_thumbnail-1800.webp",
+  "srcset": "/_opt/research/FeelAnyForce_files/paper_thumbnail-480.webp 480w, /_opt/research/FeelAnyForce_files/paper_thumbnail-960.webp 960w, /_opt/research/FeelAnyForce_files/paper_thumbnail-1800.webp 1800w"
+ },
+ "/research/HAP_files/PaperPoster.png": {
+  "src": "/_opt/research/HAP_files/PaperPoster-1800.webp",
+  "srcset": "/_opt/research/HAP_files/PaperPoster-480.webp 480w, /_opt/research/HAP_files/PaperPoster-960.webp 960w, /_opt/research/HAP_files/PaperPoster-1800.webp 1800w"
+ },
+ "/research/HAP_files/teaser.jpg": {
+  "src": "/_opt/research/HAP_files/teaser-1703.webp",
+  "srcset": "/_opt/research/HAP_files/teaser-480.webp 480w, /_opt/research/HAP_files/teaser-960.webp 960w, /_opt/research/HAP_files/teaser-1703.webp 1703w"
+ },
+ "/research/HDFE_files/PDE.jpg": {
+  "src": "/_opt/research/HDFE_files/PDE-1800.webp",
+  "srcset": "/_opt/research/HDFE_files/PDE-480.webp 480w, /_opt/research/HDFE_files/PDE-960.webp 960w, /_opt/research/HDFE_files/PDE-1800.webp 1800w"
+ },
+ "/research/HDFE_files/demo.gif": {
+  "src": "/_opt/research/HDFE_files/demo-720.webp",
+  "avif": "/_opt/research/HDFE_files/demo-720.avif"
+ },
+ "/research/HDFE_files/figure1.jpg": {
+  "src": "/_opt/research/HDFE_files/figure1-1800.webp",
+  "srcset": "/_opt/research/HDFE_files/figure1-480.webp 480w, /_opt/research/HDFE_files/figure1-960.webp 960w, /_opt/research/HDFE_files/figure1-1800.webp 1800w"
+ },
+ "/research/HDFE_files/figure1_all.jpg": {
+  "src": "/_opt/research/HDFE_files/figure1_all-1800.webp",
+  "srcset": "/_opt/research/HDFE_files/figure1_all-480.webp 480w, /_opt/research/HDFE_files/figure1_all-960.webp 960w, /_opt/research/HDFE_files/figure1_all-1800.webp 1800w"
+ },
+ "/research/HDFE_files/hsurfnet_baseline.png": {
+  "src": "/_opt/research/HDFE_files/hsurfnet_baseline-1800.webp",
+  "srcset": "/_opt/research/HDFE_files/hsurfnet_baseline-480.webp 480w, /_opt/research/HDFE_files/hsurfnet_baseline-960.webp 960w, /_opt/research/HDFE_files/hsurfnet_baseline-1800.webp 1800w"
+ },
+ "/research/HDFE_files/paper.jpg": {
+  "src": "/_opt/research/HDFE_files/paper-560.webp",
+  "srcset": "/_opt/research/HDFE_files/paper-480.webp 480w, /_opt/research/HDFE_files/paper-560.webp 560w"
+ },
+ "/research/HDFE_files/pcpnet_baseline.png": {
+  "src": "/_opt/research/HDFE_files/pcpnet_baseline-1800.webp",
+  "srcset": "/_opt/research/HDFE_files/pcpnet_baseline-480.webp 480w, /_opt/research/HDFE_files/pcpnet_baseline-960.webp 960w, /_opt/research/HDFE_files/pcpnet_baseline-1800.webp 1800w"
+ },
+ "/research/MorphEyes_files/Banner.png": {
+  "src": "/_opt/research/MorphEyes_files/Banner-1800.webp",
+  "srcset": "/_opt/research/MorphEyes_files/Banner-480.webp 480w, /_opt/research/MorphEyes_files/Banner-960.webp 960w, /_opt/research/MorphEyes_files/Banner-1800.webp 1800w"
+ },
+ "/research/MorphEyes_files/paper_thumb.png": {
+  "src": "/_opt/research/MorphEyes_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/MorphEyes_files/paper_thumb-480.webp 480w, /_opt/research/MorphEyes_files/paper_thumb-960.webp 960w, /_opt/research/MorphEyes_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/NudgeSeg_files/Banner.png": {
+  "src": "/_opt/research/NudgeSeg_files/Banner-1800.webp",
+  "srcset": "/_opt/research/NudgeSeg_files/Banner-480.webp 480w, /_opt/research/NudgeSeg_files/Banner-960.webp 960w, /_opt/research/NudgeSeg_files/Banner-1800.webp 1800w"
+ },
+ "/research/OWC_files/Banner.png": {
+  "src": "/_opt/research/OWC_files/Banner-1131.webp",
+  "srcset": "/_opt/research/OWC_files/Banner-480.webp 480w, /_opt/research/OWC_files/Banner-960.webp 960w, /_opt/research/OWC_files/Banner-1131.webp 1131w"
+ },
+ "/research/OlivetheAbove_files/Banner.png": {
+  "src": "/_opt/research/OlivetheAbove_files/Banner-1800.webp",
+  "srcset": "/_opt/research/OlivetheAbove_files/Banner-480.webp 480w, /_opt/research/OlivetheAbove_files/Banner-960.webp 960w, /_opt/research/OlivetheAbove_files/Banner-1800.webp 1800w"
+ },
+ "/research/OlivetheAbove_files/Diagram.png": {
+  "src": "/_opt/research/OlivetheAbove_files/Diagram-1800.webp",
+  "srcset": "/_opt/research/OlivetheAbove_files/Diagram-480.webp 480w, /_opt/research/OlivetheAbove_files/Diagram-960.webp 960w, /_opt/research/OlivetheAbove_files/Diagram-1800.webp 1800w"
+ },
+ "/research/OlivetheAbove_files/paper_thumb.png": {
+  "src": "/_opt/research/OlivetheAbove_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/OlivetheAbove_files/paper_thumb-480.webp 480w, /_opt/research/OlivetheAbove_files/paper_thumb-960.webp 960w, /_opt/research/OlivetheAbove_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/OysterNet_files/paper_thumb.png": {
+  "src": "/_opt/research/OysterNet_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/OysterNet_files/paper_thumb-480.webp 480w, /_opt/research/OysterNet_files/paper_thumb-960.webp 960w, /_opt/research/OysterNet_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/PRGFlow_files/DiffQuadrotors.png": {
+  "src": "/_opt/research/PRGFlow_files/DiffQuadrotors-1800.webp",
+  "srcset": "/_opt/research/PRGFlow_files/DiffQuadrotors-480.webp 480w, /_opt/research/PRGFlow_files/DiffQuadrotors-960.webp 960w, /_opt/research/PRGFlow_files/DiffQuadrotors-1800.webp 1800w"
+ },
+ "/research/PRGFlow_files/paper_thumb.png": {
+  "src": "/_opt/research/PRGFlow_files/paper_thumb-1800.webp",
+  "srcset": "/_opt/research/PRGFlow_files/paper_thumb-480.webp 480w, /_opt/research/PRGFlow_files/paper_thumb-960.webp 960w, /_opt/research/PRGFlow_files/paper_thumb-1800.webp 1800w"
+ },
+ "/research/PolarDepth/PolarDepth-odometry.png": {
+  "src": "/_opt/research/PolarDepth/PolarDepth-odometry-1800.webp",
+  "srcset": "/_opt/research/PolarDepth/PolarDepth-odometry-480.webp 480w, /_opt/research/PolarDepth/PolarDepth-odometry-960.webp 960w, /_opt/research/PolarDepth/PolarDepth-odometry-1800.webp 1800w"
+ },
+ "/research/PolarDepth/banner_polarnav.png": {
+  "src": "/_opt/research/PolarDepth/banner_polarnav-1800.webp",
+  "srcset": "/_opt/research/PolarDepth/banner_polarnav-480.webp 480w, /_opt/research/PolarDepth/banner_polarnav-960.webp 960w, /_opt/research/PolarDepth/banner_polarnav-1800.webp 1800w"
+ },
+ "/research/PolarDepth/depth_polar_comparison.png": {
+  "src": "/_opt/research/PolarDepth/depth_polar_comparison-1344.webp",
+  "srcset": "/_opt/research/PolarDepth/depth_polar_comparison-480.webp 480w, /_opt/research/PolarDepth/depth_polar_comparison-960.webp 960w, /_opt/research/PolarDepth/depth_polar_comparison-1344.webp 1344w"
+ },
+ "/research/SpikeMS_files/Banner.png": {
+  "src": "/_opt/research/SpikeMS_files/Banner-1237.webp",
+  "srcset": "/_opt/research/SpikeMS_files/Banner-480.webp 480w, /_opt/research/SpikeMS_files/Banner-960.webp 960w, /_opt/research/SpikeMS_files/Banner-1237.webp 1237w"
+ },
+ "/research/SpikeMS_files/paper_thumb.png": {
+  "src": "/_opt/research/SpikeMS_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/SpikeMS_files/paper_thumb-480.webp 480w, /_opt/research/SpikeMS_files/paper_thumb-960.webp 960w, /_opt/research/SpikeMS_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/TTCDist_files/SystemDiagram.png": {
+  "src": "/_opt/research/TTCDist_files/SystemDiagram-1800.webp",
+  "srcset": "/_opt/research/TTCDist_files/SystemDiagram-480.webp 480w, /_opt/research/TTCDist_files/SystemDiagram-960.webp 960w, /_opt/research/TTCDist_files/SystemDiagram-1800.webp 1800w"
+ },
+ "/research/TTCDist_files/paper_thumb.png": {
+  "src": "/_opt/research/TTCDist_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/TTCDist_files/paper_thumb-480.webp 480w, /_opt/research/TTCDist_files/paper_thumb-960.webp 960w, /_opt/research/TTCDist_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/Therblig_files/hierarchy.png": {
+  "src": "/_opt/research/Therblig_files/hierarchy-1800.webp",
+  "srcset": "/_opt/research/Therblig_files/hierarchy-480.webp 480w, /_opt/research/Therblig_files/hierarchy-960.webp 960w, /_opt/research/Therblig_files/hierarchy-1800.webp 1800w"
+ },
+ "/research/UIVNAV_files/banner.jpg": {
+  "src": "/_opt/research/UIVNAV_files/banner-1036.webp",
+  "srcset": "/_opt/research/UIVNAV_files/banner-480.webp 480w, /_opt/research/UIVNAV_files/banner-960.webp 960w, /_opt/research/UIVNAV_files/banner-1036.webp 1036w"
+ },
+ "/research/UIVNAV_files/thumbnail.png": {
+  "src": "/_opt/research/UIVNAV_files/thumbnail-412.webp"
+ },
+ "/research/VecKM_files/figure1_short.jpg": {
+  "src": "/_opt/research/VecKM_files/figure1_short-1800.webp",
+  "srcset": "/_opt/research/VecKM_files/figure1_short-480.webp 480w, /_opt/research/VecKM_files/figure1_short-960.webp 960w, /_opt/research/VecKM_files/figure1_short-1800.webp 1800w"
+ },
+ "/research/VecKM_flow_files/IMO.jpg": {
+  "src": "/_opt/research/VecKM_flow_files/IMO-1800.webp",
+  "srcset": "/_opt/research/VecKM_flow_files/IMO-480.webp 480w, /_opt/research/VecKM_flow_files/IMO-960.webp 960w, /_opt/research/VecKM_flow_files/IMO-1800.webp 1800w"
+ },
+ "/research/VecKM_flow_files/figure1.jpg": {
+  "src": "/_opt/research/VecKM_flow_files/figure1-1662.webp",
+  "srcset": "/_opt/research/VecKM_flow_files/figure1-480.webp 480w, /_opt/research/VecKM_flow_files/figure1-960.webp 960w, /_opt/research/VecKM_flow_files/figure1-1662.webp 1662w"
+ },
+ "/research/WorldGen_files/Banner.png": {
+  "src": "/_opt/research/WorldGen_files/Banner-1800.webp",
+  "srcset": "/_opt/research/WorldGen_files/Banner-480.webp 480w, /_opt/research/WorldGen_files/Banner-960.webp 960w, /_opt/research/WorldGen_files/Banner-1800.webp 1800w"
+ },
+ "/research/WorldGen_files/paper_thumb.png": {
+  "src": "/_opt/research/WorldGen_files/paper_thumb-1070.webp",
+  "srcset": "/_opt/research/WorldGen_files/paper_thumb-480.webp 480w, /_opt/research/WorldGen_files/paper_thumb-960.webp 960w, /_opt/research/WorldGen_files/paper_thumb-1070.webp 1070w"
+ },
+ "/research/cook2ltl_files/action_reduction.jpeg": {
+  "src": "/_opt/research/cook2ltl_files/action_reduction-1518.webp",
+  "srcset": "/_opt/research/cook2ltl_files/action_reduction-480.webp 480w, /_opt/research/cook2ltl_files/action_reduction-960.webp 960w, /_opt/research/cook2ltl_files/action_reduction-1518.webp 1518w"
+ },
+ "/research/cook2ltl_files/annotation.jpeg": {
+  "src": "/_opt/research/cook2ltl_files/annotation-1173.webp",
+  "srcset": "/_opt/research/cook2ltl_files/annotation-480.webp 480w, /_opt/research/cook2ltl_files/annotation-960.webp 960w, /_opt/research/cook2ltl_files/annotation-1173.webp 1173w"
+ },
+ "/research/cook2ltl_files/cook2ltl_cover.jpeg": {
+  "src": "/_opt/research/cook2ltl_files/cook2ltl_cover-1179.webp",
+  "srcset": "/_opt/research/cook2ltl_files/cook2ltl_cover-480.webp 480w, /_opt/research/cook2ltl_files/cook2ltl_cover-960.webp 960w, /_opt/research/cook2ltl_files/cook2ltl_cover-1179.webp 1179w"
+ },
+ "/research/cook2ltl_files/cook2ltl_pipeline.jpeg": {
+  "src": "/_opt/research/cook2ltl_files/cook2ltl_pipeline-1728.webp",
+  "srcset": "/_opt/research/cook2ltl_files/cook2ltl_pipeline-480.webp 480w, /_opt/research/cook2ltl_files/cook2ltl_pipeline-960.webp 960w, /_opt/research/cook2ltl_files/cook2ltl_pipeline-1728.webp 1728w"
+ },
+ "/research/cook2ltl_files/cook2ltl_rollout.jpeg": {
+  "src": "/_opt/research/cook2ltl_files/cook2ltl_rollout-1428.webp",
+  "srcset": "/_opt/research/cook2ltl_files/cook2ltl_rollout-480.webp 480w, /_opt/research/cook2ltl_files/cook2ltl_rollout-960.webp 960w, /_opt/research/cook2ltl_files/cook2ltl_rollout-1428.webp 1428w"
+ },
+ "/research/cook2ltl_files/cook2ltl_thumbnail.png": {
+  "src": "/_opt/research/cook2ltl_files/cook2ltl_thumbnail-1605.webp",
+  "srcset": "/_opt/research/cook2ltl_files/cook2ltl_thumbnail-480.webp 480w, /_opt/research/cook2ltl_files/cook2ltl_thumbnail-960.webp 960w, /_opt/research/cook2ltl_files/cook2ltl_thumbnail-1605.webp 1605w"
+ },
+ "/research/gapflyt_files/GapFlytPoster.png": {
+  "src": "/_opt/research/gapflyt_files/GapFlytPoster-1800.webp",
+  "srcset": "/_opt/research/gapflyt_files/GapFlytPoster-480.webp 480w, /_opt/research/gapflyt_files/GapFlytPoster-960.webp 960w, /_opt/research/gapflyt_files/GapFlytPoster-1800.webp 1800w"
+ },
+ "/research/gapflyt_files/teaser.png": {
+  "src": "/_opt/research/gapflyt_files/teaser-1611.webp",
+  "srcset": "/_opt/research/gapflyt_files/teaser-480.webp 480w, /_opt/research/gapflyt_files/teaser-960.webp 960w, /_opt/research/gapflyt_files/teaser-1611.webp 1611w"
+ },
+ "/research/graspinginthedark_files/GraspingInTheDarkPoster.jpg": {
+  "src": "/_opt/research/graspinginthedark_files/GraspingInTheDarkPoster-1800.webp",
+  "srcset": "/_opt/research/graspinginthedark_files/GraspingInTheDarkPoster-480.webp 480w, /_opt/research/graspinginthedark_files/GraspingInTheDarkPoster-960.webp 960w, /_opt/research/graspinginthedark_files/GraspingInTheDarkPoster-1800.webp 1800w"
+ },
+ "/research/graspinginthedark_files/pipeline.jpg": {
+  "src": "/_opt/research/graspinginthedark_files/pipeline-1800.webp",
+  "srcset": "/_opt/research/graspinginthedark_files/pipeline-480.webp 480w, /_opt/research/graspinginthedark_files/pipeline-960.webp 960w, /_opt/research/graspinginthedark_files/pipeline-1800.webp 1800w"
+ },
+ "/research/motorsense_files/method.jpg": {
+  "src": "/_opt/research/motorsense_files/method-1800.webp",
+  "srcset": "/_opt/research/motorsense_files/method-480.webp 480w, /_opt/research/motorsense_files/method-960.webp 960w, /_opt/research/motorsense_files/method-1800.webp 1800w"
+ },
+ "/research/object_attributes_files/EmbodiedAttributeDetection_thumbnail.png": {
+  "src": "/_opt/research/object_attributes_files/EmbodiedAttributeDetection_thumbnail-1605.webp",
+  "srcset": "/_opt/research/object_attributes_files/EmbodiedAttributeDetection_thumbnail-480.webp 480w, /_opt/research/object_attributes_files/EmbodiedAttributeDetection_thumbnail-960.webp 960w, /_opt/research/object_attributes_files/EmbodiedAttributeDetection_thumbnail-1605.webp 1605w"
+ },
+ "/research/object_attributes_files/api.gif": {
+  "src": "/_opt/research/object_attributes_files/api-600.webp",
+  "avif": "/_opt/research/object_attributes_files/api-600.avif"
+ },
+ "/research/object_attributes_files/attributes_cover.jpeg": {
+  "src": "/_opt/research/object_attributes_files/attributes_cover-671.webp",
+  "srcset": "/_opt/research/object_attributes_files/attributes_cover-480.webp 480w, /_opt/research/object_attributes_files/attributes_cover-671.webp 671w"
+ },
+ "/research/object_attributes_files/attributes_pipeline.jpeg": {
+  "src": "/_opt/research/object_attributes_files/attributes_pipeline-1800.webp",
+  "srcset": "/_opt/research/object_attributes_files/attributes_pipeline-480.webp 480w, /_opt/research/object_attributes_files/attributes_pipeline-960.webp 960w, /_opt/research/object_attributes_files/attributes_pipeline-1800.webp 1800w"
+ },
+ "/research/object_attributes_files/distance.gif": {
+  "src": "/_opt/research/object_attributes_files/distance-600.webp",
+  "avif": "/_opt/research/object_attributes_files/distance-600.avif"
+ },
+ "/research/object_attributes_files/icra_demonstration.gif": {
+  "src": "/_opt/research/object_attributes_files/icra_demonstration-600.webp",
+  "avif": "/_opt/research/object_attributes_files/icra_demonstration-600.avif"
+ },
+ "/research/object_attributes_files/location_size.jpeg": {
+  "src": "/_opt/research/object_attributes_files/location_size-1030.webp",
+  "srcset": "/_opt/research/object_attributes_files/location_size-480.webp 480w, /_opt/research/object_attributes_files/location_size-960.webp 960w, /_opt/research/object_attributes_files/location_size-1030.webp 1030w"
+ },
+ "/research/object_attributes_files/weight.gif": {
+  "src": "/_opt/research/object_attributes_files/weight-600.webp",
+  "avif": "/_opt/research/object_attributes_files/weight-600.avif"
+ },
+ "/research/object_attributes_files/weight_qualitative.jpeg": {
+  "src": "/_opt/research/object_attributes_files/weight_qualitative-994.webp",
+  "srcset": "/_opt/research/object_attributes_files/weight_qualitative-480.webp 480w, /_opt/research/object_attributes_files/weight_qualitative-960.webp 960w, /_opt/research/object_attributes_files/weight_qualitative-994.webp 994w"
+ },
+ "/research/salientDSO_files/paper_thumb.png": {
+  "src": "/_opt/research/salientDSO_files/paper_thumb-1177.webp",
+  "srcset": "/_opt/research/salientDSO_files/paper_thumb-480.webp 480w, /_opt/research/salientDSO_files/paper_thumb-960.webp 960w, /_opt/research/salientDSO_files/paper_thumb-1177.webp 1177w"
+ },
+ "/research/salientDSO_files/teaser.png": {
+  "src": "/_opt/research/salientDSO_files/teaser-1800.webp",
+  "srcset": "/_opt/research/salientDSO_files/teaser-480.webp 480w, /_opt/research/salientDSO_files/teaser-960.webp 960w, /_opt/research/salientDSO_files/teaser-1800.webp 1800w"
+ }
+}

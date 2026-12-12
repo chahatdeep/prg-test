@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cook2LTL | Perception &amp; Robotics Group, UMD</title>
+<meta name="description" content="We work on active and bio-inspired perception and we test our theories by developing implementations in robotic systems, specifically autonomous drones and...">
+<meta property="og:title" content="Cook2LTL">
+<meta property="og:site_name" content="Perception &amp; Robotics Group, University of Maryland">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Light or dark mode before anything is drawn: the visitor's saved choice, else dark on phones
+  // (a touch screen smaller than 600 px) and light on computers. The switch is in the header.
+  (function () {
+    var t; try { t = localStorage.getItem("prg-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="icon" href="/prg-test/img/logo/prg-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the page: text shows at once in a fallback font, then switches -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/prg-test/assets/site.css?v=tpwxhz">
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="brand" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-116.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-58.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-116.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-174.webp 3x" data-orig="/img/logo/prg-white.png" data-box="58x58" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch light or dark mode"><span class="theme-sun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></span><span class="theme-moon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg></span></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="nav-home" style="--i:0"><a href="/prg-test/" aria-label="Home" title="Home"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></span><span class="nav-home-label">Home</span></a></li>
+        <li class="" style="--i:1">
+          <a href="/prg-test/news.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4"/></g></svg></span><span class="nav-label">News</span></a>
+        </li>
+        <li class="has-sub" style="--i:2">
+          <a href="/prg-test/publications/" aria-current="page"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="m7.6 7.6 2.6 2.6M16.4 7.6l-2.6 2.6M7.6 16.4l2.6-2.6M16.4 16.4l-2.6-2.6"/><rect x="10" y="10" width="4" height="4" rx="1"/></g></svg></span><span class="nav-label">Research</span></a>
+          <ul class="sub"><li><a href="/prg-test/publications/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg></span><span>Publications</span></a></li><li><a href="/prg-test/current-research/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="10.5" rx="2.5"/><path d="M12 4.5V8M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.2" cy="13" r="1.2" fill="currentColor"/><circle cx="14.8" cy="13" r="1.2" fill="currentColor"/></g></svg></span><span>Current Research</span></a></li><li><a href="/prg-test/software/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></g></svg></span><span>Software &amp; Datasets</span></a></li><li><a href="/prg-test/research-facilities/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h9M8 20.5v-4.2l4.2-6.3 5.3 2"/><circle cx="8" cy="16.3" r="1.7"/><circle cx="12.2" cy="10" r="1.7"/><path d="m17.5 12 3-2.2M17.5 12l2.2 3"/></g></svg></span><span>Research Facilities</span></a></li>
+          </ul>
+        </li>
+        <li class="" style="--i:3">
+          <a href="/prg-test/teaching.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.91V17h2V9zM5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg></span><span class="nav-label">Teaching</span></a>
+        </li>
+        <li class="" style="--i:4">
+          <a href="/prg-test/media.html"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg></span><span class="nav-label">Media</span></a>
+        </li>
+        <li class="" style="--i:5">
+          <a href="/prg-test/seminar/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21M8.5 21h7"/></g></svg></span><span class="nav-label"><b>PRG</b> Seminar</span></a>
+        </li>
+        <li class=" cta" style="--i:6">
+          <a href="/prg-test/open-positions/"><span class="nav-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></g></svg></span><span class="nav-label">Join Us</span></a>
+        </li>
+      </ul>
+      <div class="nav-social" style="--i:7">
+        <a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://x.com/prgumd" rel="noopener" aria-label="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="/prg-test/location/" aria-label="Find us on campus"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head project-head">
+  <div class="wrap"><p class="venue-line">IEEE Conference on Robotics and Automation (ICRA) 2024</p>
+    <h1>Cook2LTL</h1><p class="lede">Translating Cooking Recipes to LTL Formulae using Large Language Models</p>
+    <ul class="authors"><li><a href="https://angmavrogiannis.github.io" rel="noopener" target="_blank">Angelos Mavrogiannis</a><sup>1</sup></li><li><a href="https://chrismavrogiannis.com" rel="noopener" target="_blank">Christoforos Mavrogiannis</a><sup>2</sup></li><li><a href="http://www.cfar.umd.edu/~yiannis" rel="noopener" target="_blank">Yiannis Aloimonos</a><sup>1</sup></li>
+    </ul><p class="affil">Perception and Robotics Group, University of Maryland, College Park, University of Michigan</p>
+    <p class="entry-links"><a class="chip" href="/prg-test/research/cook2ltl_files/cook2ltl.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg>Paper</a><a class="chip" href="https://arxiv.org/abs/2310.00163" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg>arXiv</a><a class="chip" href="https://youtu.be/5Q5cdcPN_2E?si=87qkhrx9Q1YCGF9t" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></g></svg>Video</a><a class="chip" href="https://github.com/angmavrogiannis/Cook2LTL" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a><a class="chip" href="/prg-test/research/cook2ltl_files/cook2ltl_poster.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m3 17 5-5 4 4 3-3 6 6"/></g></svg>Poster</a>
+    </p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="project">
+<div>
+<br/>
+<a href="https://fluentrobotics.com" rel="noopener" target="_blank">2. Fluent Robotics Lab</a></div><br/>
+<em>TL;DR: We translate cooking recipes to robot controllers through parsing LLM-generated plans into LTL specifications</em><br/>
+<p><img srcset="/prg-test/_opt/research/cook2ltl_files/cook2ltl_cover-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_cover-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_cover-1179.webp 1179w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/cook2ltl_cover-1179.webp" data-orig="/research/cook2ltl_files/cook2ltl_cover.jpeg"/><br/></p>
+<h2>Abstract</h2>
+<p>
+Cooking recipes are challenging to translate to robot plans as they feature rich linguistic complexity, temporally-extended interconnected tasks, and an almost infinite space of possible actions. Our key insight is that combining a source of cooking domain knowledge with a formalism that captures the temporal richness of cooking recipes could enable the extraction of unambiguous, robot-executable plans. In this work, we use Linear Temporal Logic (LTL) as a formal language expressive enough to model the temporal nature of cooking recipes. Leveraging a pretrained Large Language Model (LLM), we present Cook2LTL, a system that translates instruction steps from an arbitrary cooking recipe found on the internet to a set of LTL formulae, grounding high-level cooking actions to a set of primitive actions that are executable by a manipulator in a kitchen environment. Cook2LTL makes use of a caching scheme that dynamically builds a queryable action library at runtime. We instantiate Cook2LTL in a realistic simulation environment (AI2-THOR), and evaluate its performance across a series of cooking recipes. We demonstrate that our system significantly decreases LLM API calls (−51%), latency (−59%), and cost (−42%) compared to a baseline that queries the LLM for every newly encountered action at runtime.
+</p>
+<h2>System Architecture</h2>
+<img srcset="/prg-test/_opt/research/cook2ltl_files/cook2ltl_pipeline-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_pipeline-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_pipeline-1728.webp 1728w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/cook2ltl_pipeline-1728.webp" data-orig="/research/cook2ltl_files/cook2ltl_pipeline.jpeg"/><br/>
+<p>
+<b>Cook2LTL System:</b> The input instruction \(r_i\) is first preprocessed and then passed to the semantic parser, which extracts meaningful chunks corresponding to the categories \(\mathcal{C}\) and constructs a function representation \(\mathtt{a}\) for each detected action. If \(\mathtt{a}\) is part of the action library \(\mathbb{A}\), then the LTL translator infers the final LTL formula \(\phi\). Otherwise, the action is reduced to a sequence of lower-level admissible actions \(\{a_1,a_2,\dots a_k\}\) from \(\mathbb{A}\), and the reduction policy is cached to \(\mathbb{A}\) for future use. The LTL translator then yields the final LTL formulae based on the derived actions.</p>
+<h2>Named Entity Recognition (NER)</h2>
+<img srcset="/prg-test/_opt/research/cook2ltl_files/annotation-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/annotation-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/annotation-1173.webp 1173w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/annotation-1173.webp" data-orig="/research/cook2ltl_files/annotation.jpeg"/><br/>
+<p>
+The first step of Cook2LTL is a semantic parser that extracts salient categories \(\mathcal{C}\)towards building a function representation in the form of \(\mathtt{a}=\mathtt{Verb(What?,Where?,How?,Time,Temperature)}\) for every detected action. To this end, we annotate a subset (100 recipes) of the <a href="http://pic2recipe.csail.mit.edu" rel="noopener" target="_blank">Recipe1M+ dataset</a> and fine-tune a pre-trained spaCy NER BERT model to predict these categories in unseen recipes at inference. To annotate the recipes we used the <a href="https://brat.nlplab.org" rel="noopener" target="_blank">Brat annotation tool</a> (<a href="https://brat.nlplab.org/installation.html" rel="noopener" target="_blank">installation instructions</a>). To fill in context-implicit parts of speech (POS), we use ChatGPT or manually inject them into the sentence.
+</p>
+<h2>Reduction to Primitive Actions</h2>
+<img srcset="/prg-test/_opt/research/cook2ltl_files/action_reduction-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/action_reduction-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/action_reduction-1518.webp 1518w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/action_reduction-1518.webp" data-orig="/research/cook2ltl_files/action_reduction.jpeg"/><br/>
+<p>
+Inspired by <a href="https://progprompt.github.io" rel="noopener" target="_blank">ProgPrompt</a>, Cook2LTL uses an LLM prompting scheme to reduce a high-level cooking action, e.g. \(\mathtt{boil (eggs)}\), to a series of primitive manipulation actions. The prompt consists of an \(\mathtt{import}\) statement of the primitive action set and example function definitions of similar cooking tasks. The key benefit of using this paradigm is that it constrains the output action plan of the LLM to only include subsets of the available primitive actions. We extend this prompting scheme by reusing derived LLM policies. In this case, the action \(\mathtt{boil}\) is added to future \(\mathtt{import}\) statements in the input prompt, enabling the model to invoke the derived \(\mathtt{boil}\) function which is now considered given to the system.
+</p>
+<h2>Action Library</h2>
+<p>
+Every time that we query the LLM for action reduction, we cache \(\mathtt{a}\) and its action reduction policy to an action library \(\mathbb{A}\) for future use through a dictionary lookup manner. At runtime, a new action \(\mathtt{a}\) is now checked against both \(\mathcal{A}\) and \(\mathbb{A}\). If \(\mathtt{a}\in\mathbb{A}\), which means that \(\mathtt{Verb}\) from \(\mathtt{a}\) matches the \(\mathtt{Verb}\) from an action \(\mathtt{a}_\mathbb{A}\) in \(\mathbb{A}\) and the parameter types match (e.g. both actions have \(\mathtt{What?}\) and \(\mathtt{Where?}\) as parameters), then \(\mathtt{a}\) is replaced by \(\mathtt{a}_\mathbb{A}\) and its LLM-derived sub-action policy, and passed to the subsequent LTL Translation step.
+</p>
+<h2>LTL Translation</h2>
+<p>
+We assume the following specification pattern for executing a set of implicitly sequential actions \(\{\mathtt{a}_1,\mathtt{a}_2,\dots,\mathtt{a}_n\}\) found in a recipe instruction step: \(\mathcal{F}(\mathtt{a}_1\wedge \mathcal{F}(\mathtt{a}_2\wedge\dots\mathcal{F}\mathtt{a}_n)))\). We scan every chunk extracted from the NER module for instances of conjunction, disjunction, or negation, and produce an initial LTL formula \(\phi\) using the above equation and the operators \(\mathcal{F},\wedge,\vee,\lnot\). Following the action reduction module, we substitute any reduced actions to the initial formula \(\phi\). For example, if \(\mathtt{a}\rightarrow\{a_1,a_2,\dots,a_k\}\), then \(\mathcal{F}\mathtt{a}\) is converted to the formula \(\mathcal{F}(a_1\wedge\mathcal{F}(a_2\wedge\dots\mathcal{F}a_n)))\). In cases where the \(\mathtt{Time}\) parameter includes explicit sequencing language, the LLM has been prompted to return a \(\mathtt{wait}\) function, which is parsed into the \(\mathcal{U}\) : \(\mathtt{until}\) operator and substituted in \(\phi\).
+</p>
+<h2>Simulation Rollout</h2>
+<img srcset="/prg-test/_opt/research/cook2ltl_files/cook2ltl_rollout-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_rollout-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_rollout-1428.webp 1428w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/cook2ltl_rollout-1428.webp" data-orig="/research/cook2ltl_files/cook2ltl_rollout.jpeg"/>
+<p>
+We demonstrate the performance of Cook2LTL in a simulated <a href="https://ai2thor.allenai.org" rel="noopener" target="_blank">AI2-THOR</a> kitchen environment. In this example, the NER module produces an action representation \(\mathtt{a}\) given a recipe step, and is then parsed to an initial formula \(\phi\). Upon encountering an unknown action \(\mathtt{chop}\), it queries the LLM for a policy which yields subformulae \(\psi_1\) and \(\psi_2\). This policy is saved to the action library \(\mathbb{A}\). Next, when encountering again the now known action \(\mathtt{chop}\), the system re-uses the cached policy substituting its corresponding parameters and yielding subformulae \(\psi_3\) and \(\psi_4\). All produced subformulae are then substituted and decoded to the final formula \(\phi\) that is passed to a minimal planner in the AI2-THOR environment.
+</p>
+<h2>Paper</h2><div>
+<div class="flow-row">
+<div class="flow-cell"><a href="/prg-test/research/cook2ltl_files/cook2ltl.pdf"><div><img srcset="/prg-test/_opt/research/cook2ltl_files/cook2ltl_thumbnail-480.webp 480w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_thumbnail-960.webp 960w, /prg-test/_opt/research/cook2ltl_files/cook2ltl_thumbnail-1605.webp 1605w" sizes="auto, 100vw" alt="" decoding="async" loading="lazy" src="/prg-test/_opt/research/cook2ltl_files/cook2ltl_thumbnail-1605.webp" data-orig="/research/cook2ltl_files/cook2ltl_thumbnail.png"/></div></a></div>
+<div class="flow-cell">Angelos Mavrogiannis, Christoforos Mavrogiannis, Yiannis Aloimonos
+</div>
+</div>
+<div id="popup">
+<h2>BibTeX formatted citation</h2>
+<p>@INPROCEEDINGS{10611086,
+author={Mavrogiannis, Angelos and Mavrogiannis, Christoforos and Aloimonos, Yiannis},<br/>
+booktitle={2024 IEEE International Conference on Robotics and Automation (ICRA)},<br/>
+title={Cook2LTL: Translating Cooking Recipes to LTL Formulae using Large Language Models},<br/>
+year={2024},<br/>
+volume={},<br/>
+number={},<br/>
+pages={17679-17686},<br/>
+keywords={Runtime;Grounding;Large language models;Formal languages;Linguistics;Feature extraction;Libraries},<br/>
+doi={10.1109/ICRA57147.2024.10611086}}
+</p>
+</div>
+</div>
+
+  </div>
+  <p class="back"><a href="/prg-test/publications/">All publications</a></p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-main">
+    <div class="foot-lockup">
+      <a class="umd" href="https://umd.edu/" rel="noopener" target="_blank"><img src="/prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp" srcset="/prg-test/_opt/thumb/img/logo/umd-logo-white-55.webp 1x, /prg-test/_opt/thumb/img/logo/umd-logo-white-110.webp 2x, /prg-test/_opt/thumb/img/logo/umd-logo-white-165.webp 3x" data-orig="/img/logo/umd-logo-white.png" data-box="54x54" alt="University of Maryland"></a>
+      <span class="lockup-rule" aria-hidden="true"></span>
+      <a class="foot-mark" href="/prg-test/">
+        <img src="/prg-test/_opt/thumb/img/logo/prg-white-80.webp" srcset="/prg-test/_opt/thumb/img/logo/prg-white-40.webp 1x, /prg-test/_opt/thumb/img/logo/prg-white-80.webp 2x, /prg-test/_opt/thumb/img/logo/prg-white-120.webp 3x" data-orig="/img/logo/prg-white.png" data-box="40x40" alt="" class="prg-mark">
+        <span class="brand-text"><span class="brand-name">Perception and Robotics Group</span><span class="brand-sub">University of Maryland</span></span>
+      </a>
+    </div>
+    <div class="foot-nav">
+      <nav aria-label="Footer">
+        <ul class="foot-links"><li><a class="foot-home" href="/prg-test/" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></g></svg></a></li><li><a href="/prg-test/news.html">News</a></li><li><a href="/prg-test/current-research/">Research</a></li><li><a href="/prg-test/publications/">Publications</a></li><li><a href="/prg-test/#people">People</a></li><li><a href="/prg-test/teaching.html">Teaching</a></li><li><a href="/prg-test/seminar/">Seminar</a></li><li><a href="/prg-test/open-positions/">Join Us</a></li></ul>
+      </nav>
+      <ul class="foot-icons">
+        <li><a href="#" data-mail-u="info" data-mail-d="prg.cs.umd.edu" aria-label="Email info [at] prg.cs.umd.edu" title="info [at] prg.cs.umd.edu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></svg></a></li><li><a href="https://github.com/prgumd" rel="noopener" aria-label="GitHub" title="GitHub" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></li><li><a href="https://www.youtube.com/channel/UCfKOzwtjSL07Xi4Xa19b2JA" rel="noopener" aria-label="YouTube" title="YouTube" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a></li><li><a href="https://x.com/prgumd" rel="noopener" aria-label="X" title="X" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg></a></li><li><a href="https://www.linkedin.com/in/yiannis-aloimonos-6374865/" rel="noopener" aria-label="Yiannis Aloimonos on LinkedIn" title="Yiannis Aloimonos on LinkedIn" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+        <li><a href="/prg-test/location/" aria-label="Find us on campus" title="Find us"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap foot-bar-in">
+      <p>© 2026 Perception and Robotics Group, <a href="https://umd.edu/" rel="noopener" target="_blank">University of Maryland</a></p>
+      <span class="foot-sep" aria-hidden="true">|</span>
+      <p class="foot-addr"><a href="/prg-test/location/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg>Iribe Center for Computer Science and Engineering, University of Maryland, College Park</a></p>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></g></svg></a>
+<script src="/prg-test/assets/site.js?v=tpwxhz" defer></script>
+</body>
+</html>
